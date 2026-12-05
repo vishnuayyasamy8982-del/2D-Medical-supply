@@ -1,11 +1,182 @@
 /**
- * Manages the loading screen and UI overlay elements.
+ * Manages the loading screen, main menu, and modal navigation.
  */
 export class UIController {
-    constructor() {
+    /**
+     * @param {{ levels?: Array<object> }} [options]
+     */
+    constructor(options = {}) {
+        this.levels = options.levels || [];
+        this.settings = {
+            sfx: true,
+            music: true,
+            effects: true
+        };
+
         this.loadingScreen = document.getElementById("loadingScreen");
         this.loadingBarFill = document.getElementById("loadingBarFill");
         this.loadingStatus = document.getElementById("loadingStatus");
+
+        this.mainMenu = document.getElementById("mainMenu");
+        this.levelSelectScreen = document.getElementById("levelSelectScreen");
+        this.howToPlayModal = document.getElementById("howToPlayModal");
+        this.settingsModal = document.getElementById("settingsModal");
+        this.exitModal = document.getElementById("exitModal");
+
+        this.levelGrid = document.getElementById("levelGrid");
+        this.levelFeedback = document.getElementById("levelFeedback");
+        this.settingsFeedback = document.getElementById("settingsFeedback");
+        this.exitMessage = document.getElementById("exitMessage");
+
+        this.bindEvents();
+        this.renderLevelCards();
+    }
+
+    /**
+     * Attaches click and change listeners to all menu controls.
+     */
+    bindEvents() {
+        document.getElementById("btnPlayGame")?.addEventListener("click", () => {
+            this.showOverlay(this.levelSelectScreen);
+        });
+
+        document.getElementById("btnHowToPlay")?.addEventListener("click", () => {
+            this.showOverlay(this.howToPlayModal);
+        });
+
+        document.getElementById("btnSettings")?.addEventListener("click", () => {
+            this.showOverlay(this.settingsModal);
+        });
+
+        document.getElementById("btnExit")?.addEventListener("click", () => {
+            if (this.exitMessage) {
+                this.exitMessage.textContent = "Are you sure you want to exit G0994 - MEDICAL SUPPLY?";
+            }
+            this.showOverlay(this.exitModal);
+        });
+
+        document.getElementById("btnBackFromLevels")?.addEventListener("click", () => {
+            this.showMainMenu();
+        });
+
+        document.getElementById("btnBackFromHowToPlay")?.addEventListener("click", () => {
+            this.showMainMenu();
+        });
+
+        document.getElementById("btnBackFromSettings")?.addEventListener("click", () => {
+            this.showMainMenu();
+        });
+
+        document.getElementById("btnCancelExit")?.addEventListener("click", () => {
+            this.showMainMenu();
+        });
+
+        document.getElementById("btnConfirmExit")?.addEventListener("click", () => {
+            if (this.exitMessage) {
+                this.exitMessage.textContent = "Session ended. You may safely close this browser tab.";
+            }
+        });
+
+        this.bindSettingToggle("settingSfx", "sfx", "Sound Effects");
+        this.bindSettingToggle("settingMusic", "music", "Background Music");
+        this.bindSettingToggle("settingEffects", "effects", "Emergency Visual Effects");
+    }
+
+    /**
+     * Binds a settings checkbox to state and updates feedback.
+     * @param {string} elementId
+     * @param {"sfx" | "music" | "effects"} key
+     * @param {string} label
+     */
+    bindSettingToggle(elementId, key, label) {
+        const input = document.getElementById(elementId);
+        if (!input) {
+            return;
+        }
+
+        input.addEventListener("change", () => {
+            this.settings[key] = input.checked;
+            if (this.settingsFeedback) {
+                this.settingsFeedback.textContent = `${label} ${input.checked ? "enabled" : "disabled"}.`;
+            }
+        });
+    }
+
+    /**
+     * Renders the 5 level cards with lock/unlock state.
+     */
+    renderLevelCards() {
+        if (!this.levelGrid) {
+            return;
+        }
+
+        this.levelGrid.innerHTML = "";
+        this.levels.forEach((level) => {
+            const card = document.createElement("button");
+            card.type = "button";
+            card.className = `level-card${level.unlocked ? "" : " is-locked"}`;
+            card.disabled = !level.unlocked;
+            card.setAttribute("role", "listitem");
+
+            card.innerHTML = `
+                <div>
+                    <div class="level-card-top">
+                        <span>${level.name}</span>
+                        <span>${level.unlocked ? "UNLOCKED" : "LOCKED"}</span>
+                    </div>
+                    <p class="level-card-desc">${level.description}</p>
+                </div>
+                <span class="level-card-status">${level.unlocked ? "Ready" : "Complete previous level"}</span>
+            `;
+
+            card.addEventListener("click", () => {
+                if (!level.unlocked) {
+                    return;
+                }
+                if (this.levelFeedback) {
+                    this.levelFeedback.textContent = `${level.name} selected. Gameplay will be implemented in the next phase.`;
+                }
+            });
+
+            this.levelGrid.appendChild(card);
+        });
+    }
+
+    /**
+     * Hides all menu overlays and shows the requested one.
+     * @param {HTMLElement | null} target
+     */
+    showOverlay(target) {
+        const overlays = [
+            this.mainMenu,
+            this.levelSelectScreen,
+            this.howToPlayModal,
+            this.settingsModal,
+            this.exitModal
+        ];
+
+        overlays.forEach((overlay) => {
+            if (overlay) {
+                overlay.classList.add("is-hidden");
+            }
+        });
+
+        if (target) {
+            target.classList.remove("is-hidden");
+        }
+    }
+
+    /**
+     * Displays the Main Menu.
+     */
+    showMainMenu() {
+        if (this.levelFeedback) {
+            this.levelFeedback.textContent = "";
+        }
+        if (this.settingsFeedback) {
+            this.settingsFeedback.textContent = "";
+        }
+        this.showOverlay(this.mainMenu);
     }
 
     /**

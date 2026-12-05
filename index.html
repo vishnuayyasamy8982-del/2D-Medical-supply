@@ -18,6 +18,112 @@
             <div class="canvas-wrapper">
                 <canvas id="gameCanvas" width="960" height="540" aria-label="G0994 - Medical Supply Game Canvas"></canvas>
 
+                <!-- Main Menu Screen -->
+                <section id="mainMenu" class="menu-overlay is-hidden" aria-label="Main Menu">
+                    <div class="menu-bg-glow" aria-hidden="true"></div>
+                    <div class="menu-card">
+                        <div class="menu-header">
+                            <span class="game-id-badge">GAME ID: G0994</span>
+                            <h2 class="menu-title">MEDICAL SUPPLY</h2>
+                            <p class="menu-tagline">Emergency Dispatch &amp; Route Response</p>
+                        </div>
+
+                        <nav class="menu-actions" aria-label="Main Menu Navigation">
+                            <button id="btnPlayGame" class="menu-btn menu-btn-primary" type="button">
+                                <span class="btn-icon" aria-hidden="true">▶</span>
+                                <span>PLAY GAME</span>
+                            </button>
+                            <button id="btnHowToPlay" class="menu-btn" type="button">
+                                <span class="btn-icon" aria-hidden="true">?</span>
+                                <span>HOW TO PLAY</span>
+                            </button>
+                            <button id="btnSettings" class="menu-btn" type="button">
+                                <span class="btn-icon" aria-hidden="true">⚙</span>
+                                <span>SETTINGS</span>
+                            </button>
+                            <button id="btnExit" class="menu-btn menu-btn-danger" type="button">
+                                <span class="btn-icon" aria-hidden="true">✕</span>
+                                <span>EXIT</span>
+                            </button>
+                        </nav>
+                    </div>
+                </section>
+
+                <!-- Level Selection Screen -->
+                <section id="levelSelectScreen" class="menu-overlay is-hidden" aria-label="Level Selection">
+                    <div class="panel-card panel-card-wide">
+                        <div class="panel-header">
+                            <div>
+                                <span class="panel-kicker">G0994 • 5-STAGE OPERATION</span>
+                                <h2 class="panel-title">SELECT MISSION LEVEL</h2>
+                            </div>
+                            <button id="btnBackFromLevels" class="btn-back" type="button">← Back</button>
+                        </div>
+                        <div id="levelGrid" class="level-grid" role="list"></div>
+                        <p id="levelFeedback" class="panel-feedback" role="status" aria-live="polite"></p>
+                    </div>
+                </section>
+
+                <!-- How To Play Modal -->
+                <section id="howToPlayModal" class="menu-overlay is-hidden" aria-label="How To Play">
+                    <div class="panel-card">
+                        <div class="panel-header">
+                            <div>
+                                <span class="panel-kicker">BRIEFING</span>
+                                <h2 class="panel-title">HOW TO PLAY</h2>
+                            </div>
+                            <button id="btnBackFromHowToPlay" class="btn-back" type="button">← Back</button>
+                        </div>
+                        <ul class="instructions-list">
+                            <li><strong>Objective:</strong> Collect critical medical supplies and deliver them to designated emergency zones.</li>
+                            <li><strong>Roadblocks:</strong> Watch for blocked roads and reroute quickly to avoid delays.</li>
+                            <li><strong>Progression:</strong> Complete each level to unlock the next stage across all 5 emergency operations.</li>
+                            <li><strong>Time &amp; Hazards:</strong> Later levels introduce moving obstacles, changing layouts, and strict countdowns.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Settings Modal -->
+                <section id="settingsModal" class="menu-overlay is-hidden" aria-label="Settings">
+                    <div class="panel-card">
+                        <div class="panel-header">
+                            <div>
+                                <span class="panel-kicker">CONFIGURATION</span>
+                                <h2 class="panel-title">SETTINGS</h2>
+                            </div>
+                            <button id="btnBackFromSettings" class="btn-back" type="button">← Back</button>
+                        </div>
+                        <div class="settings-list">
+                            <label class="setting-item">
+                                <span>Sound Effects</span>
+                                <input id="settingSfx" type="checkbox" checked>
+                            </label>
+                            <label class="setting-item">
+                                <span>Background Music</span>
+                                <input id="settingMusic" type="checkbox" checked>
+                            </label>
+                            <label class="setting-item">
+                                <span>Emergency Visual Effects</span>
+                                <input id="settingEffects" type="checkbox" checked>
+                            </label>
+                        </div>
+                        <p id="settingsFeedback" class="panel-feedback" role="status" aria-live="polite"></p>
+                    </div>
+                </section>
+
+                <!-- Exit Confirmation Modal -->
+                <section id="exitModal" class="menu-overlay is-hidden" aria-label="Exit Confirmation">
+                    <div class="panel-card panel-card-compact">
+                        <span class="panel-kicker">CONFIRMATION</span>
+                        <h2 class="panel-title">EXIT GAME?</h2>
+                        <p id="exitMessage" class="exit-text">Are you sure you want to exit G0994 - MEDICAL SUPPLY?</p>
+                        <div class="modal-actions">
+                            <button id="btnConfirmExit" class="menu-btn menu-btn-danger" type="button">YES, EXIT</button>
+                            <button id="btnCancelExit" class="menu-btn" type="button">CANCEL</button>
+                        </div>
+                    </div>
+                </section>
+
                 <div id="loadingScreen" class="loading-screen" role="status" aria-live="polite">
                     <div class="loading-content">
                         <div class="loading-badge">EMERGENCY DISPATCH</div>

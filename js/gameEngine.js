@@ -11,6 +11,8 @@ export class GameEngine {
         this.ctx = canvas.getContext("2d");
         this.levels = config.levels || [];
         this.isInitialized = false;
+        this.animationFrameId = null;
+        this.bgOffset = 0;
     }
 
     /**
@@ -18,6 +20,66 @@ export class GameEngine {
      */
     initialize() {
         this.isInitialized = true;
+    }
+
+    /**
+     * Starts a subtle animated emergency-themed background on the canvas.
+     */
+    startBackgroundAnimation() {
+        if (!this.ctx || this.animationFrameId !== null) {
+            return;
+        }
+
+        const renderFrame = (timestamp) => {
+            this.bgOffset = (this.bgOffset + 0.35) % 48;
+            this.renderAnimatedBackground(timestamp || 0);
+            this.animationFrameId = window.requestAnimationFrame(renderFrame);
+        };
+
+        this.animationFrameId = window.requestAnimationFrame(renderFrame);
+    }
+
+    /**
+     * Draws subtle moving grid lines and emergency beacon glow.
+     * @param {number} timestamp
+     */
+    renderAnimatedBackground(timestamp) {
+        const { width, height } = this.canvas;
+        const ctx = this.ctx;
+
+        ctx.fillStyle = "#0b1220";
+        ctx.fillRect(0, 0, width, height);
+
+        ctx.strokeStyle = "rgba(148, 163, 184, 0.07)";
+        ctx.lineWidth = 1;
+
+        for (let x = -48 + this.bgOffset; x < width; x += 48) {
+            ctx.beginPath();
+            ctx.moveTo(x, 0);
+            ctx.lineTo(x, height);
+            ctx.stroke();
+        }
+
+        for (let y = -48 + this.bgOffset; y < height; y += 48) {
+            ctx.beginPath();
+            ctx.moveTo(0, y);
+            ctx.lineTo(width, y);
+            ctx.stroke();
+        }
+
+        const pulse = 0.08 + 0.05 * Math.sin(timestamp * 0.0025);
+        const gradient = ctx.createRadialGradient(
+            width * 0.5,
+            height * 0.5,
+            30,
+            width * 0.5,
+            height * 0.5,
+            width * 0.55
+        );
+        gradient.addColorStop(0, `rgba(239, 68, 68, ${pulse})`);
+        gradient.addColorStop(1, "rgba(11, 18, 32, 0)");
+        ctx.fillStyle = gradient;
+        ctx.fillRect(0, 0, width, height);
     }
 
     /**

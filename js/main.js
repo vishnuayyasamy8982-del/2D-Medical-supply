@@ -11,11 +11,12 @@ export function initApp() {
         return;
     }
 
-    const ui = new UIController();
+    const ui = new UIController({ levels: LEVELS });
     const engine = new GameEngine(canvas, { levels: LEVELS });
 
     ui.startLoading(() => {
         engine.initialize();
-        engine.renderStandbyScreen();
+        engine.startBackgroundAnimation();
+        ui.showMainMenu();
     });
 }
