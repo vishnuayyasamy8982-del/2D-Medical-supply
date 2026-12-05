@@ -7,6 +7,8 @@ export class UIController {
      */
     constructor(options = {}) {
         this.levels = options.levels || [];
+        this.onSelectLevel = options.onSelectLevel || null;
+        this.onReturnToMenu = options.onReturnToMenu || null;
         this.settings = {
             sfx: true,
             music: true,
@@ -133,8 +135,9 @@ export class UIController {
                 if (!level.unlocked) {
                     return;
                 }
-                if (this.levelFeedback) {
-                    this.levelFeedback.textContent = `${level.name} selected. Gameplay will be implemented in the next phase.`;
+                this.showOverlay(null);
+                if (typeof this.onSelectLevel === "function") {
+                    this.onSelectLevel(level);
                 }
             });
 
@@ -170,6 +173,9 @@ export class UIController {
      * Displays the Main Menu.
      */
     showMainMenu() {
+        if (typeof this.onReturnToMenu === "function") {
+            this.onReturnToMenu();
+        }
         if (this.levelFeedback) {
             this.levelFeedback.textContent = "";
         }

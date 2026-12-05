@@ -11,7 +11,15 @@ export function initApp() {
         return;
     }
 
-    const ui = new UIController({ levels: LEVELS });
+    const ui = new UIController({
+        levels: LEVELS,
+        onSelectLevel: (level) => {
+            engine.loadLevelEnvironment(level.id);
+        },
+        onReturnToMenu: () => {
+            engine.clearLevelEnvironment();
+        }
+    });
     const engine = new GameEngine(canvas, { levels: LEVELS });
 
     ui.startLoading(() => {

@@ -1,3 +1,5 @@
+import { EnvironmentRenderer } from "./environment.js";
+
 /**
  * Core canvas and loop foundation for G0994 - MEDICAL SUPPLY.
  */
@@ -10,6 +12,8 @@ export class GameEngine {
         this.canvas = canvas;
         this.ctx = canvas.getContext("2d");
         this.levels = config.levels || [];
+        this.environment = new EnvironmentRenderer();
+        this.activeLevel = null;
         this.isInitialized = false;
         this.animationFrameId = null;
         this.bgOffset = 0;
@@ -32,11 +36,40 @@ export class GameEngine {
 
         const renderFrame = (timestamp) => {
             this.bgOffset = (this.bgOffset + 0.35) % 48;
-            this.renderAnimatedBackground(timestamp || 0);
+            if (this.activeLevel && this.activeLevel.map) {
+                this.environment.render(
+                    this.ctx,
+                    this.canvas.width,
+                    this.canvas.height,
+                    this.activeLevel.map,
+                    timestamp || 0
+                );
+            } else {
+                this.renderAnimatedBackground(timestamp || 0);
+            }
             this.animationFrameId = window.requestAnimationFrame(renderFrame);
         };
 
         this.animationFrameId = window.requestAnimationFrame(renderFrame);
+    }
+
+    /**
+     * Loads a level's 2D environment onto the canvas.
+     * @param {number} levelId
+     */
+    loadLevelEnvironment(levelId) {
+        const level = this.levels.find((item) => item.id === levelId);
+        if (!level || !level.unlocked) {
+            return;
+        }
+        this.activeLevel = level;
+    }
+
+    /**
+     * Clears the active level and returns to the animated menu background.
+     */
+    clearLevelEnvironment() {
+        this.activeLevel = null;
     }
 
     /**

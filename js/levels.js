@@ -1,36 +1,146 @@
 /**
- * Scalable 5-level configuration registry.
- * Level gameplay mechanics will be implemented in subsequent phases.
+ * Scalable 5-level configuration registry with expandable 2D map layouts.
+ * Coordinates are based on the 960x540 logical canvas.
  */
 export const LEVELS = Object.freeze([
     {
         id: 1,
         name: "Level 1",
         description: "Basic medical supply collection and delivery.",
-        unlocked: true
+        unlocked: true,
+        map: {
+            roads: [
+                { x: 60, y: 235, w: 840, h: 70 },
+                { x: 220, y: 60, w: 70, h: 420 },
+                { x: 670, y: 60, w: 70, h: 420 }
+            ],
+            buildings: [
+                { type: "warehouse", x: 70, y: 90, w: 120, h: 90 },
+                { type: "hospital", x: 770, y: 90, w: 130, h: 100 },
+                { type: "house", x: 340, y: 95, w: 75, h: 60, color: "#b45309" },
+                { type: "house", x: 450, y: 95, w: 75, h: 60, color: "#9a3412" },
+                { type: "city", x: 350, y: 350, w: 110, h: 95, color: "#475569" },
+                { type: "city", x: 500, y: 350, w: 120, h: 95, color: "#334155" },
+                { type: "house", x: 75, y: 360, w: 90, h: 70, color: "#a16207" }
+            ],
+            trees: [
+                { x: 575, y: 125, r: 16 },
+                { x: 615, y: 145, r: 13 },
+                { x: 120, y: 470, r: 15 },
+                { x: 820, y: 390, r: 18 },
+                { x: 865, y: 425, r: 14 }
+            ],
+            obstacles: [],
+            deliveryZones: [
+                { x: 765, y: 205, w: 110, h: 36, label: "DELIVERY ZONE" }
+            ]
+        }
     },
     {
         id: 2,
         name: "Level 2",
         description: "Roadblocks and alternative delivery routes.",
-        unlocked: false
+        unlocked: false,
+        map: {
+            roads: [
+                { x: 50, y: 110, w: 860, h: 64 },
+                { x: 50, y: 360, w: 860, h: 64 },
+                { x: 180, y: 110, w: 64, h: 314 },
+                { x: 460, y: 110, w: 64, h: 314 },
+                { x: 740, y: 110, w: 64, h: 314 }
+            ],
+            buildings: [
+                { type: "warehouse", x: 55, y: 205, w: 100, h: 90 },
+                { type: "hospital", x: 820, y: 205, w: 110, h: 95 }
+            ],
+            trees: [
+                { x: 310, y: 245, r: 16 },
+                { x: 610, y: 245, r: 16 }
+            ],
+            obstacles: [
+                { x: 465, y: 120, w: 54, h: 24 }
+            ],
+            deliveryZones: [
+                { x: 815, y: 310, w: 105, h: 36, label: "DELIVERY ZONE" }
+            ]
+        }
     },
     {
         id: 3,
         name: "Level 3",
         description: "Moving obstacles and changing road layouts.",
-        unlocked: false
+        unlocked: false,
+        map: {
+            roads: [
+                { x: 60, y: 235, w: 840, h: 70 },
+                { x: 445, y: 50, w: 70, h: 440 }
+            ],
+            buildings: [
+                { type: "warehouse", x: 80, y: 90, w: 115, h: 85 },
+                { type: "hospital", x: 760, y: 355, w: 125, h: 95 }
+            ],
+            trees: [
+                { x: 260, y: 140, r: 15 },
+                { x: 680, y: 140, r: 15 }
+            ],
+            obstacles: [],
+            deliveryZones: [
+                { x: 760, y: 310, w: 110, h: 36, label: "DELIVERY ZONE" }
+            ]
+        }
     },
     {
         id: 4,
         name: "Level 4",
         description: "Multiple deliveries with countdown constraints.",
-        unlocked: false
+        unlocked: false,
+        map: {
+            roads: [
+                { x: 60, y: 120, w: 840, h: 64 },
+                { x: 60, y: 350, w: 840, h: 64 },
+                { x: 240, y: 60, w: 64, h: 420 },
+                { x: 650, y: 60, w: 64, h: 420 }
+            ],
+            buildings: [
+                { type: "warehouse", x: 80, y: 215, w: 110, h: 90 },
+                { type: "hospital", x: 765, y: 215, w: 120, h: 95 }
+            ],
+            trees: [
+                { x: 460, y: 260, r: 18 }
+            ],
+            obstacles: [],
+            deliveryZones: [
+                { x: 765, y: 72, w: 110, h: 36, label: "ZONE A" },
+                { x: 765, y: 428, w: 110, h: 36, label: "ZONE B" }
+            ]
+        }
     },
     {
         id: 5,
         name: "Level 5",
         description: "Advanced emergency delivery challenge with dynamic roadblocks and limited time.",
-        unlocked: false
+        unlocked: false,
+        map: {
+            roads: [
+                { x: 45, y: 95, w: 870, h: 60 },
+                { x: 45, y: 240, w: 870, h: 60 },
+                { x: 45, y: 385, w: 870, h: 60 },
+                { x: 160, y: 60, w: 60, h: 420 },
+                { x: 450, y: 60, w: 60, h: 420 },
+                { x: 740, y: 60, w: 60, h: 420 }
+            ],
+            buildings: [
+                { type: "warehouse", x: 50, y: 170, w: 90, h: 60 },
+                { type: "hospital", x: 820, y: 310, w: 105, h: 65 }
+            ],
+            trees: [
+                { x: 330, y: 195, r: 14 },
+                { x: 620, y: 340, r: 14 }
+            ],
+            obstacles: [],
+            deliveryZones: [
+                { x: 815, y: 190, w: 105, h: 36, label: "EMERGENCY ZONE" }
+            ]
+        }
     }
 ]);
