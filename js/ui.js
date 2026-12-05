@@ -165,6 +165,28 @@ export class UIController {
     }
 
     /**
+     * Checks whether a level is unlocked based on initial config and saved progress.
+     * @param {{ id: number, unlocked: boolean }} level
+     * @returns {boolean}
+     */
+    isLevelUnlocked(level) {
+        if (level.unlocked) {
+            return true;
+        }
+        try {
+            if (level.id === 2) {
+                return window.localStorage.getItem("g0994_level1_completed") === "true";
+            }
+            if (level.id === 3) {
+                return window.localStorage.getItem("g0994_level2_completed") === "true";
+            }
+        } catch {
+            return level.unlocked;
+        }
+        return false;
+    }
+
+    /**
      * Renders the 5 level cards with lock/unlock state.
      */
     renderLevelCards() {
@@ -174,25 +196,26 @@ export class UIController {
 
         this.levelGrid.innerHTML = "";
         this.levels.forEach((level) => {
+            const unlocked = this.isLevelUnlocked(level);
             const card = document.createElement("button");
             card.type = "button";
-            card.className = `level-card${level.unlocked ? "" : " is-locked"}`;
-            card.disabled = !level.unlocked;
+            card.className = `level-card${unlocked ? "" : " is-locked"}`;
+            card.disabled = !unlocked;
             card.setAttribute("role", "listitem");
 
             card.innerHTML = `
                 <div>
                     <div class="level-card-top">
                         <span>${level.name}</span>
-                        <span>${level.unlocked ? "UNLOCKED" : "LOCKED"}</span>
+                        <span>${unlocked ? "UNLOCKED" : "LOCKED"}</span>
                     </div>
                     <p class="level-card-desc">${level.description}</p>
                 </div>
-                <span class="level-card-status">${level.unlocked ? "Ready" : "Complete previous level"}</span>
+                <span class="level-card-status">${unlocked ? "Ready" : "Complete previous level"}</span>
             `;
 
             card.addEventListener("click", () => {
-                if (!level.unlocked) {
+                if (!this.isLevelUnlocked(level)) {
                     return;
                 }
                 this.pendingLevel = level;
@@ -323,12 +346,13 @@ export class UIController {
         if (this.completeTime) {
             this.completeTime.textContent = `${(progress.completionTimeSeconds ?? 0).toFixed(1)}s`;
         }
-        if (this.pendingLevel?.id === 1) {
+        if (this.pendingLevel?.id === 1 || this.pendingLevel?.id === 2) {
             try {
-                window.localStorage.setItem("g0994_level1_completed", "true");
+                window.localStorage.setItem(`g0994_level${this.pendingLevel.id}_completed`, "true");
             } catch {
                 // Ignore storage errors in restricted contexts
             }
+            this.renderLevelCards();
         }
         this.showOverlay(this.missionCompleteModal);
     }

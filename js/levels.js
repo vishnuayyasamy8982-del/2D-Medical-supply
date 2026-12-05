@@ -54,8 +54,10 @@ export const LEVELS = Object.freeze([
     {
         id: 2,
         name: "Level 2",
-        description: "Roadblocks and alternative delivery routes.",
+        missionName: "BLOCKED ROUTES",
+        description: "Collect 2 First Aid Kits, 2 Medicine Boxes, 2 Injection Boxes, and 1 Equipment Box, then deliver all 7 to Emergency Medical Center.",
         unlocked: false,
+        playerStart: { x: 75, y: 125 },
         map: {
             roads: [
                 { x: 50, y: 110, w: 860, h: 64 },
@@ -66,22 +68,36 @@ export const LEVELS = Object.freeze([
             ],
             buildings: [
                 { type: "warehouse", x: 55, y: 205, w: 100, h: 90 },
-                { type: "hospital", x: 820, y: 205, w: 110, h: 95 }
+                { type: "hospital", x: 820, y: 205, w: 110, h: 95 },
+                { type: "house", x: 270, y: 200, w: 70, h: 60, color: "#b45309" },
+                { type: "city", x: 355, y: 200, w: 85, h: 85, color: "#475569" },
+                { type: "city", x: 550, y: 200, w: 95, h: 85, color: "#334155" },
+                { type: "house", x: 660, y: 205, w: 65, h: 60, color: "#9a3412" }
             ],
             trees: [
-                { x: 310, y: 245, r: 16 },
-                { x: 610, y: 245, r: 16 }
+                { x: 300, y: 305, r: 15 },
+                { x: 615, y: 310, r: 15 },
+                { x: 120, y: 465, r: 14 },
+                { x: 850, y: 70, r: 16 }
             ],
-            obstacles: [
-                { x: 465, y: 120, w: 54, h: 24 }
-            ],
+            obstacles: [],
             deliveryZones: [
-                { x: 815, y: 310, w: 105, h: 36, label: "DELIVERY ZONE" }
+                { x: 815, y: 310, w: 115, h: 36, label: "Emergency Medical Center" }
             ],
             supplies: [
                 { id: "l2_s1", type: SUPPLY_TYPES.FIRST_AID_KIT, x: 200, y: 130 },
-                { id: "l2_s2", type: SUPPLY_TYPES.MEDICINE_BOX, x: 340, y: 380 },
-                { id: "l2_s3", type: SUPPLY_TYPES.MEDICAL_EQUIPMENT_BOX, x: 620, y: 130 }
+                { id: "l2_s2", type: SUPPLY_TYPES.FIRST_AID_KIT, x: 200, y: 380 },
+                { id: "l2_s3", type: SUPPLY_TYPES.MEDICINE_BOX, x: 340, y: 130 },
+                { id: "l2_s4", type: SUPPLY_TYPES.MEDICINE_BOX, x: 340, y: 380 },
+                { id: "l2_s5", type: SUPPLY_TYPES.EMERGENCY_INJECTION_BOX, x: 480, y: 250 },
+                { id: "l2_s6", type: SUPPLY_TYPES.EMERGENCY_INJECTION_BOX, x: 620, y: 380 },
+                { id: "l2_s7", type: SUPPLY_TYPES.MEDICAL_EQUIPMENT_BOX, x: 620, y: 130 }
+            ],
+            roadblockSlots: [
+                { x: 465, y: 120, w: 54, h: 24 },
+                { x: 185, y: 250, w: 54, h: 24 },
+                { x: 745, y: 210, w: 54, h: 24 },
+                { x: 560, y: 375, w: 28, h: 42 }
             ]
         }
     },

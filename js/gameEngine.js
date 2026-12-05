@@ -182,7 +182,7 @@ export class GameEngine {
      */
     loadLevelEnvironment(levelId) {
         const level = this.levels.find((item) => item.id === levelId);
-        if (!level || !level.unlocked) {
+        if (!level) {
             return;
         }
         this.activeLevel = level;
