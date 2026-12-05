@@ -104,29 +104,57 @@ export const LEVELS = Object.freeze([
     {
         id: 3,
         name: "Level 3",
-        description: "Moving obstacles and changing road layouts.",
+        missionName: "DANGER ON THE ROAD",
+        description: "Collect 2 First Aid Kits, 2 Medicine Boxes, 2 Injection Boxes, and 2 Equipment Boxes, then deliver all 8 to Main Hospital.",
         unlocked: false,
+        playerStart: { x: 85, y: 254 },
         map: {
             roads: [
-                { x: 60, y: 235, w: 840, h: 70 },
-                { x: 445, y: 50, w: 70, h: 440 }
+                { x: 50, y: 100, w: 860, h: 60 },
+                { x: 50, y: 240, w: 860, h: 60 },
+                { x: 50, y: 380, w: 860, h: 60 },
+                { x: 180, y: 100, w: 60, h: 340 },
+                { x: 450, y: 100, w: 60, h: 340 },
+                { x: 720, y: 100, w: 60, h: 340 }
             ],
             buildings: [
-                { type: "warehouse", x: 80, y: 90, w: 115, h: 85 },
-                { type: "hospital", x: 760, y: 355, w: 125, h: 95 }
+                { type: "warehouse", x: 55, y: 170, w: 105, h: 60 },
+                { type: "hospital", x: 800, y: 170, w: 115, h: 60 },
+                { type: "city", x: 265, y: 170, w: 155, h: 60, color: "#475569" },
+                { type: "city", x: 540, y: 170, w: 150, h: 60, color: "#334155" },
+                { type: "house", x: 265, y: 310, w: 75, h: 60, color: "#b45309" },
+                { type: "house", x: 360, y: 310, w: 70, h: 60, color: "#9a3412" },
+                { type: "city", x: 540, y: 310, w: 150, h: 60, color: "#475569" }
             ],
             trees: [
-                { x: 260, y: 140, r: 15 },
-                { x: 680, y: 140, r: 15 }
+                { x: 110, y: 340, r: 15 },
+                { x: 855, y: 340, r: 16 },
+                { x: 480, y: 60, r: 14 },
+                { x: 480, y: 475, r: 14 }
             ],
             obstacles: [],
             deliveryZones: [
-                { x: 760, y: 310, w: 110, h: 36, label: "DELIVERY ZONE" }
+                { x: 795, y: 245, w: 115, h: 40, label: "Main Hospital" }
             ],
             supplies: [
-                { id: "l3_s1", type: SUPPLY_TYPES.EMERGENCY_INJECTION_BOX, x: 465, y: 130 },
-                { id: "l3_s2", type: SUPPLY_TYPES.FIRST_AID_KIT, x: 280, y: 256 },
-                { id: "l3_s3", type: SUPPLY_TYPES.MEDICAL_EQUIPMENT_BOX, x: 620, y: 254 }
+                { id: "l3_s1", type: SUPPLY_TYPES.FIRST_AID_KIT, x: 196, y: 118 },
+                { id: "l3_s2", type: SUPPLY_TYPES.FIRST_AID_KIT, x: 196, y: 398 },
+                { id: "l3_s3", type: SUPPLY_TYPES.MEDICINE_BOX, x: 330, y: 118 },
+                { id: "l3_s4", type: SUPPLY_TYPES.MEDICINE_BOX, x: 330, y: 398 },
+                { id: "l3_s5", type: SUPPLY_TYPES.EMERGENCY_INJECTION_BOX, x: 468, y: 185 },
+                { id: "l3_s6", type: SUPPLY_TYPES.EMERGENCY_INJECTION_BOX, x: 468, y: 330 },
+                { id: "l3_s7", type: SUPPLY_TYPES.MEDICAL_EQUIPMENT_BOX, x: 600, y: 118 },
+                { id: "l3_s8", type: SUPPLY_TYPES.MEDICAL_EQUIPMENT_BOX, x: 600, y: 398 }
+            ],
+            roadblockSlots: [
+                { x: 455, y: 255, w: 50, h: 24 },
+                { x: 725, y: 155, w: 50, h: 24 },
+                { x: 725, y: 330, w: 50, h: 24 }
+            ],
+            movingObstacles: [
+                { type: "PATROL_VEHICLE", x: 260, y: 114, endX: 670, endY: 114, w: 42, h: 26, speed: 110 },
+                { type: "PATROL_VEHICLE", x: 670, y: 394, endX: 260, endY: 394, w: 42, h: 26, speed: 105 },
+                { type: "MOVING_BARRIER", x: 458, y: 165, endX: 458, endY: 345, w: 44, h: 18, speed: 75 }
             ]
         }
     },

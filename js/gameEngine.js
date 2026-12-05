@@ -5,6 +5,7 @@ import { CollectionSystem } from "./collectionSystem.js";
 import { buildMapColliders } from "./collisionSystem.js";
 import { DeliverySystem } from "./deliverySystem.js";
 import { RoadblockSystem } from "./roadblockSystem.js";
+import { MovingObstacleSystem } from "./movingObstacles.js";
 
 /**
  * Core canvas and loop foundation for G0994 - MEDICAL SUPPLY.
@@ -23,6 +24,7 @@ export class GameEngine {
         this.collectionSystem = new CollectionSystem();
         this.deliverySystem = new DeliverySystem();
         this.roadblockSystem = new RoadblockSystem();
+        this.movingObstacleSystem = new MovingObstacleSystem();
         this.onSupplyCollected = config.onSupplyCollected || null;
         this.onMissionCompleted = config.onMissionCompleted || null;
         this.activeLevel = null;
@@ -130,9 +132,11 @@ export class GameEngine {
 
             this.bgOffset = (this.bgOffset + 0.35) % 48;
             if (this.activeLevel && this.activeLevel.map) {
+                this.movingObstacleSystem.update(deltaSeconds);
                 const combinedColliders = [
                     ...this.activeColliders,
-                    ...this.roadblockSystem.getColliders()
+                    ...this.roadblockSystem.getColliders(),
+                    ...this.movingObstacleSystem.getColliders()
                 ];
                 this.player.update(
                     deltaSeconds,
@@ -166,6 +170,7 @@ export class GameEngine {
                 this.collectionSystem.renderFeedback(this.ctx);
                 this.deliverySystem.renderFeedback(this.ctx);
                 this.roadblockSystem.render(this.ctx, now);
+                this.movingObstacleSystem.render(this.ctx, now);
                 this.roadblockSystem.renderWarning(this.ctx, this.canvas.width);
             } else {
                 this.renderAnimatedBackground(now);
@@ -192,6 +197,7 @@ export class GameEngine {
         this.deliverySystem.reset(this.activeSupplies.length);
         const maxRoadblocks = level.id === 1 ? 1 : 3;
         this.roadblockSystem.reset(level.map?.roadblockSlots || [], 12, maxRoadblocks);
+        this.movingObstacleSystem.reset(level.map?.movingObstacles || []);
         const start = level.playerStart || { x: 110, y: 254 };
         this.player.setPosition(start.x, start.y);
         this.player.setAnimationState("idle");

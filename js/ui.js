@@ -180,6 +180,9 @@ export class UIController {
             if (level.id === 3) {
                 return window.localStorage.getItem("g0994_level2_completed") === "true";
             }
+            if (level.id === 4) {
+                return window.localStorage.getItem("g0994_level3_completed") === "true";
+            }
         } catch {
             return level.unlocked;
         }
@@ -346,7 +349,7 @@ export class UIController {
         if (this.completeTime) {
             this.completeTime.textContent = `${(progress.completionTimeSeconds ?? 0).toFixed(1)}s`;
         }
-        if (this.pendingLevel?.id === 1 || this.pendingLevel?.id === 2) {
+        if (this.pendingLevel?.id >= 1 && this.pendingLevel?.id <= 3) {
             try {
                 window.localStorage.setItem(`g0994_level${this.pendingLevel.id}_completed`, "true");
             } catch {
