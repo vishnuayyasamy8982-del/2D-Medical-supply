@@ -1,0 +1,29 @@
+@media (max-width: 768px) {
+    #app {
+        padding: 10px;
+        gap: 8px;
+    }
+
+    .game-title {
+        font-size: 1.15rem;
+    }
+
+    .game-subtitle {
+        font-size: 0.75rem;
+    }
+
+    .loading-heading {
+        font-size: 1.05rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .game-title {
+        font-size: 1rem;
+        letter-spacing: 0.05em;
+    }
+
+    .canvas-wrapper {
+        border-radius: 6px;
+    }
+}
