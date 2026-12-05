@@ -31,6 +31,7 @@
                             <button id="btnHudMenu" class="hud-menu-btn" type="button">Menu</button>
                         </div>
                     </div>
+                    <div id="hudNotification" class="hud-notification is-hidden" role="status" aria-live="polite"></div>
 
                     <div class="hud-panels">
                         <div class="hud-panel">
@@ -110,7 +111,10 @@
                                 <span class="panel-kicker">G0994 • 5-STAGE OPERATION</span>
                                 <h2 class="panel-title">SELECT MISSION LEVEL</h2>
                             </div>
-                            <button id="btnBackFromLevels" class="btn-back" type="button">← Back</button>
+                            <div style="display: flex; gap: 8px;">
+                                <button id="btnResetProgress" class="btn-back" type="button">Reset Progress</button>
+                                <button id="btnBackFromLevels" class="btn-back" type="button">← Back</button>
+                            </div>
                         </div>
                         <div id="levelGrid" class="level-grid" role="list"></div>
                         <p id="levelFeedback" class="panel-feedback" role="status" aria-live="polite"></p>

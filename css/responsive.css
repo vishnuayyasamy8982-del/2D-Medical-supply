@@ -65,3 +65,26 @@
         grid-template-columns: 1fr;
     }
 }
+
+@media (max-width: 768px) {
+    .hud-panel {
+        width: 175px;
+        padding: 6px 8px;
+        font-size: 0.68rem;
+    }
+
+    .hud-mission-name {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .hud-panels {
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .hud-panel {
+        width: 100%;
+    }
+}

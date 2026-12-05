@@ -1,3 +1,5 @@
+import { ProgressionSystem } from "./progressionSystem.js";
+
 /**
  * Manages the loading screen, main menu, and modal navigation.
  */
@@ -7,6 +9,7 @@ export class UIController {
      */
     constructor(options = {}) {
         this.levels = options.levels || [];
+        this.progression = new ProgressionSystem();
         this.onSelectLevel = options.onSelectLevel || null;
         this.onReturnToMenu = options.onReturnToMenu || null;
         this.settings = {
@@ -49,6 +52,8 @@ export class UIController {
         this.hudStatus = document.getElementById("hudStatus");
         this.hudObjective = document.getElementById("hudObjective");
         this.hudNearbyZone = document.getElementById("hudNearbyZone");
+        this.hudNotification = document.getElementById("hudNotification");
+        this.hudNotificationTimer = null;
 
         this.missionCompleteModal = document.getElementById("missionCompleteModal");
         this.missionFailedModal = document.getElementById("missionFailedModal");
@@ -91,6 +96,16 @@ export class UIController {
 
         document.getElementById("btnBackFromLevels")?.addEventListener("click", () => {
             this.showMainMenu();
+        });
+
+        document.getElementById("btnResetProgress")?.addEventListener("click", () => {
+            if (window.confirm("Reset all level progression and best times?")) {
+                this.progression.resetProgress();
+                this.renderLevelCards();
+                if (this.levelFeedback) {
+                    this.levelFeedback.textContent = "Progress reset. Only Level 1 is unlocked.";
+                }
+            }
         });
 
         document.getElementById("btnBackFromHowToPlay")?.addEventListener("click", () => {
@@ -183,30 +198,11 @@ export class UIController {
      * @returns {boolean}
      */
     isLevelUnlocked(level) {
-        if (level.unlocked) {
-            return true;
-        }
-        try {
-            if (level.id === 2) {
-                return window.localStorage.getItem("g0994_level1_completed") === "true";
-            }
-            if (level.id === 3) {
-                return window.localStorage.getItem("g0994_level2_completed") === "true";
-            }
-            if (level.id === 4) {
-                return window.localStorage.getItem("g0994_level3_completed") === "true";
-            }
-            if (level.id === 5) {
-                return window.localStorage.getItem("g0994_level4_completed") === "true";
-            }
-        } catch {
-            return level.unlocked;
-        }
-        return false;
+        return this.progression.isUnlocked(level.id);
     }
 
     /**
-     * Renders the 5 level cards with lock/unlock state.
+     * Renders the 5 level cards with lock/unlock, difficulty, and completion state.
      */
     renderLevelCards() {
         if (!this.levelGrid) {
@@ -216,21 +212,27 @@ export class UIController {
         this.levelGrid.innerHTML = "";
         this.levels.forEach((level) => {
             const unlocked = this.isLevelUnlocked(level);
+            const completed = this.progression.isCompleted(level.id);
+            const bestTime = this.progression.getBestTime(level.id);
             const card = document.createElement("button");
             card.type = "button";
             card.className = `level-card${unlocked ? "" : " is-locked"}`;
             card.disabled = !unlocked;
             card.setAttribute("role", "listitem");
 
+            const statusLabel = completed
+                ? `COMPLETED${bestTime !== null ? ` • ${bestTime.toFixed(1)}s` : ""}`
+                : (unlocked ? "Ready" : "Complete previous level");
+
             card.innerHTML = `
                 <div>
                     <div class="level-card-top">
-                        <span>${level.name}</span>
+                        <span>${level.name.toUpperCase()} – ${level.missionName || ""}</span>
                         <span>${unlocked ? "UNLOCKED" : "LOCKED"}</span>
                     </div>
-                    <p class="level-card-desc">${level.description}</p>
+                    <p class="level-card-desc"><strong>${level.difficulty || "NORMAL"}</strong> • ${level.description}</p>
                 </div>
-                <span class="level-card-status">${unlocked ? "Ready" : "Complete previous level"}</span>
+                <span class="level-card-status">${statusLabel}</span>
             `;
 
             card.addEventListener("click", () => {
@@ -351,6 +353,27 @@ export class UIController {
             this.hudProgressBar.style.width = `${percent}%`;
             this.hudProgressBar.classList.toggle("is-complete", Boolean(summary.completed));
         }
+        if (summary.isLowTime && !summary.completed) {
+            this.showHudNotification("WARNING: Less than 30 seconds remaining!");
+        }
+    }
+
+    /**
+     * Displays a temporary mission notification in the HUD.
+     * @param {string} message
+     */
+    showHudNotification(message) {
+        if (!this.hudNotification) {
+            return;
+        }
+        this.hudNotification.textContent = message;
+        this.hudNotification.classList.remove("is-hidden");
+        if (this.hudNotificationTimer) {
+            window.clearTimeout(this.hudNotificationTimer);
+        }
+        this.hudNotificationTimer = window.setTimeout(() => {
+            this.hudNotification?.classList.add("is-hidden");
+        }, 2400);
     }
 
     /**
@@ -370,11 +393,11 @@ export class UIController {
             this.completeTime.textContent = `${(progress.completionTimeSeconds ?? 0).toFixed(1)}s`;
         }
         if (this.pendingLevel?.id >= 1 && this.pendingLevel?.id <= 5) {
-            try {
-                window.localStorage.setItem(`g0994_level${this.pendingLevel.id}_completed`, "true");
-            } catch {
-                // Ignore storage errors in restricted contexts
-            }
+            this.progression.recordCompletion(
+                this.pendingLevel.id,
+                progress.completionTimeSeconds ?? 0,
+                progress.delivered ?? 0
+            );
             this.renderLevelCards();
         }
         this.showOverlay(this.missionCompleteModal);
