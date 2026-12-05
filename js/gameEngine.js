@@ -2,6 +2,7 @@ import { EnvironmentRenderer } from "./environment.js";
 import { Player } from "./player.js";
 import { createLevelSupplies } from "./medicalSupplies.js";
 import { CollectionSystem } from "./collectionSystem.js";
+import { buildMapColliders } from "./collisionSystem.js";
 
 /**
  * Core canvas and loop foundation for G0994 - MEDICAL SUPPLY.
@@ -21,6 +22,7 @@ export class GameEngine {
         this.onSupplyCollected = config.onSupplyCollected || null;
         this.activeLevel = null;
         this.activeSupplies = [];
+        this.activeColliders = [];
         this.isInitialized = false;
         this.animationFrameId = null;
         this.lastTimestamp = 0;
@@ -126,7 +128,8 @@ export class GameEngine {
                 this.player.update(
                     deltaSeconds,
                     this.getMovementVector(),
-                    { width: this.canvas.width, height: this.canvas.height }
+                    { width: this.canvas.width, height: this.canvas.height },
+                    this.activeColliders
                 );
                 for (const item of this.activeSupplies) {
                     item.update(this.player);
@@ -162,6 +165,7 @@ export class GameEngine {
         }
         this.activeLevel = level;
         this.activeSupplies = createLevelSupplies(level.map?.supplies || []);
+        this.activeColliders = buildMapColliders(level.map);
         this.collectionSystem.reset();
         this.player.setPosition(110, 254);
         this.player.setAnimationState("idle");
@@ -187,6 +191,7 @@ export class GameEngine {
     clearLevelEnvironment() {
         this.activeLevel = null;
         this.activeSupplies = [];
+        this.activeColliders = [];
         this.collectionSystem.reset();
         this.clearInputState();
     }

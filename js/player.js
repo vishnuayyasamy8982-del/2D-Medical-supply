@@ -1,3 +1,5 @@
+import { moveWithCollisions } from "./collisionSystem.js";
+
 /**
  * Top-down 2D emergency medical delivery worker for G0994 - MEDICAL SUPPLY.
  * Supports configurable dimensions, collision bounds, direction tracking,
@@ -72,12 +74,13 @@ export class Player {
     }
 
     /**
-     * Advances movement and animation state.
+     * Advances movement, collision resolution, and animation state.
      * @param {number} deltaSeconds
      * @param {{ x: number, y: number }} [inputVector={ x: 0, y: 0 }]
      * @param {{ width: number, height: number }} [bounds={ width: 960, height: 540 }]
+     * @param {Array<{ x: number, y: number, width: number, height: number }>} [colliders=[]]
      */
-    update(deltaSeconds, inputVector = { x: 0, y: 0 }, bounds = { width: 960, height: 540 }) {
+    update(deltaSeconds, inputVector = { x: 0, y: 0 }, bounds = { width: 960, height: 540 }, colliders = []) {
         this.animationTime += deltaSeconds;
 
         let dx = inputVector.x || 0;
@@ -91,14 +94,13 @@ export class Player {
             this.velocityX = dx * this.speed;
             this.velocityY = dy * this.speed;
 
-            this.x += this.velocityX * deltaSeconds;
-            this.y += this.velocityY * deltaSeconds;
-
-            // Clamp within playable map boundaries
-            const maxX = Math.max(0, bounds.width - this.width);
-            const maxY = Math.max(0, bounds.height - this.height);
-            this.x = Math.max(0, Math.min(maxX, this.x));
-            this.y = Math.max(0, Math.min(maxY, this.y));
+            moveWithCollisions(
+                this,
+                this.velocityX * deltaSeconds,
+                this.velocityY * deltaSeconds,
+                colliders,
+                bounds
+            );
 
             // Update facing direction and walking animation
             if (Math.abs(dx) >= Math.abs(dy)) {
