@@ -88,3 +88,9 @@
         width: 100%;
     }
 }
+
+@media (max-width: 640px) {
+    .hud-panels {
+        grid-template-columns: 1fr;
+    }
+}

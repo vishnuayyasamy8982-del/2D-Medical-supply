@@ -21,7 +21,8 @@ body {
     background-color: var(--bg-primary);
     color: var(--text-primary);
     font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: auto;
 }
 
 #app {
@@ -56,7 +57,9 @@ body {
     width: 100%;
     max-width: 960px;
     display: flex;
-    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
 }
 
 .canvas-wrapper {
@@ -732,4 +735,29 @@ body {
     justify-content: space-between;
     gap: 8px;
     margin-top: 16px;
+}
+
+/* === Non-Overlapping Dedicated HUD Layout === */
+.game-hud {
+    position: static;
+    width: 100%;
+    padding: 0;
+    background: transparent;
+    border: none;
+    pointer-events: auto;
+}
+
+.game-hud.is-hidden {
+    display: none;
+}
+
+.hud-panels {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.hud-panel {
+    width: 100%;
 }
