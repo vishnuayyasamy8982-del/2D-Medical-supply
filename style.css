@@ -667,3 +667,13 @@ body {
 .hud-progress-fill.is-complete {
     background: #22c55e;
 }
+
+.hud-timer.is-warning {
+    color: #ef4444;
+    animation: timerPulse 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes timerPulse {
+    from { opacity: 0.7; }
+    to { opacity: 1; }
+}

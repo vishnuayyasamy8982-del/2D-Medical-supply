@@ -51,6 +51,7 @@ export class UIController {
         this.hudNearbyZone = document.getElementById("hudNearbyZone");
 
         this.missionCompleteModal = document.getElementById("missionCompleteModal");
+        this.missionFailedModal = document.getElementById("missionFailedModal");
         this.completeTitle = this.missionCompleteModal?.querySelector(".panel-title");
         this.completeDelivered = document.getElementById("completeDelivered");
         this.completeTime = document.getElementById("completeTime");
@@ -129,6 +130,18 @@ export class UIController {
             this.showMainMenu();
         });
 
+        document.getElementById("btnFailRestart")?.addEventListener("click", () => {
+            if (this.pendingLevel && typeof this.onSelectLevel === "function") {
+                this.showOverlay(null);
+                this.setHudVisible(true);
+                this.onSelectLevel(this.pendingLevel);
+            }
+        });
+
+        document.getElementById("btnFailMenu")?.addEventListener("click", () => {
+            this.showMainMenu();
+        });
+
         document.getElementById("btnCancelExit")?.addEventListener("click", () => {
             this.showMainMenu();
         });
@@ -182,6 +195,9 @@ export class UIController {
             }
             if (level.id === 4) {
                 return window.localStorage.getItem("g0994_level3_completed") === "true";
+            }
+            if (level.id === 5) {
+                return window.localStorage.getItem("g0994_level4_completed") === "true";
             }
         } catch {
             return level.unlocked;
@@ -244,6 +260,7 @@ export class UIController {
             this.howToPlayModal,
             this.settingsModal,
             this.missionCompleteModal,
+            this.missionFailedModal,
             this.exitModal
         ];
 
@@ -297,6 +314,7 @@ export class UIController {
             const mins = String(Math.floor(totalSec / 60)).padStart(2, "0");
             const secs = String(totalSec % 60).padStart(2, "0");
             this.hudTimer.textContent = `${mins}:${secs}`;
+            this.hudTimer.classList.toggle("is-warning", Boolean(summary.isLowTime));
         }
 
         const health = summary.health ?? 100;
@@ -349,7 +367,7 @@ export class UIController {
         if (this.completeTime) {
             this.completeTime.textContent = `${(progress.completionTimeSeconds ?? 0).toFixed(1)}s`;
         }
-        if (this.pendingLevel?.id >= 1 && this.pendingLevel?.id <= 3) {
+        if (this.pendingLevel?.id >= 1 && this.pendingLevel?.id <= 4) {
             try {
                 window.localStorage.setItem(`g0994_level${this.pendingLevel.id}_completed`, "true");
             } catch {
@@ -358,6 +376,13 @@ export class UIController {
             this.renderLevelCards();
         }
         this.showOverlay(this.missionCompleteModal);
+    }
+
+    /**
+     * Displays the Mission Failed modal when countdown reaches zero.
+     */
+    showMissionFailed() {
+        this.showOverlay(this.missionFailedModal);
     }
 
     /**

@@ -161,32 +161,61 @@ export const LEVELS = Object.freeze([
     {
         id: 4,
         name: "Level 4",
-        description: "Multiple deliveries with countdown constraints.",
+        missionName: "CRITICAL DEADLINE",
+        description: "Collect 3 First Aid Kits, 3 Medicine Boxes, 2 Injection Boxes, and 2 Equipment Boxes (10 total) and deliver them to North & South Hospitals before time runs out.",
         unlocked: false,
+        timeLimitSeconds: 120,
+        playerStart: { x: 85, y: 254 },
         map: {
             roads: [
-                { x: 60, y: 120, w: 840, h: 64 },
-                { x: 60, y: 350, w: 840, h: 64 },
-                { x: 240, y: 60, w: 64, h: 420 },
-                { x: 650, y: 60, w: 64, h: 420 }
+                { x: 50, y: 95, w: 860, h: 58 },
+                { x: 50, y: 235, w: 860, h: 58 },
+                { x: 50, y: 375, w: 860, h: 58 },
+                { x: 165, y: 95, w: 58, h: 338 },
+                { x: 450, y: 95, w: 58, h: 338 },
+                { x: 735, y: 95, w: 58, h: 338 }
             ],
             buildings: [
-                { type: "warehouse", x: 80, y: 215, w: 110, h: 90 },
-                { type: "hospital", x: 765, y: 215, w: 120, h: 95 }
+                { type: "warehouse", x: 55, y: 165, w: 95, h: 60 },
+                { type: "hospital", x: 805, y: 165, w: 110, h: 60 },
+                { type: "hospital", x: 805, y: 305, w: 110, h: 60 },
+                { type: "city", x: 245, y: 165, w: 180, h: 60, color: "#475569" },
+                { type: "city", x: 530, y: 165, w: 180, h: 60, color: "#334155" },
+                { type: "house", x: 245, y: 305, w: 85, h: 60, color: "#b45309" },
+                { type: "house", x: 345, y: 305, w: 80, h: 60, color: "#9a3412" },
+                { type: "city", x: 530, y: 305, w: 180, h: 60, color: "#475569" }
             ],
             trees: [
-                { x: 460, y: 260, r: 18 }
+                { x: 110, y: 335, r: 15 },
+                { x: 480, y: 60, r: 14 },
+                { x: 480, y: 465, r: 14 }
             ],
             obstacles: [],
             deliveryZones: [
-                { x: 765, y: 72, w: 110, h: 36, label: "ZONE A" },
-                { x: 765, y: 428, w: 110, h: 36, label: "ZONE B" }
+                { x: 800, y: 98, w: 110, h: 36, label: "North Hospital" },
+                { x: 800, y: 388, w: 110, h: 36, label: "South Hospital" }
             ],
             supplies: [
-                { id: "l4_s1", type: SUPPLY_TYPES.MEDICINE_BOX, x: 260, y: 140 },
-                { id: "l4_s2", type: SUPPLY_TYPES.EMERGENCY_INJECTION_BOX, x: 460, y: 140 },
-                { id: "l4_s3", type: SUPPLY_TYPES.FIRST_AID_KIT, x: 460, y: 370 },
-                { id: "l4_s4", type: SUPPLY_TYPES.MEDICAL_EQUIPMENT_BOX, x: 665, y: 370 }
+                { id: "l4_s1", type: SUPPLY_TYPES.FIRST_AID_KIT, x: 180, y: 112 },
+                { id: "l4_s2", type: SUPPLY_TYPES.FIRST_AID_KIT, x: 180, y: 252 },
+                { id: "l4_s3", type: SUPPLY_TYPES.FIRST_AID_KIT, x: 180, y: 392 },
+                { id: "l4_s4", type: SUPPLY_TYPES.MEDICINE_BOX, x: 320, y: 112 },
+                { id: "l4_s5", type: SUPPLY_TYPES.MEDICINE_BOX, x: 320, y: 252 },
+                { id: "l4_s6", type: SUPPLY_TYPES.MEDICINE_BOX, x: 320, y: 392 },
+                { id: "l4_s7", type: SUPPLY_TYPES.EMERGENCY_INJECTION_BOX, x: 465, y: 175 },
+                { id: "l4_s8", type: SUPPLY_TYPES.EMERGENCY_INJECTION_BOX, x: 465, y: 325 },
+                { id: "l4_s9", type: SUPPLY_TYPES.MEDICAL_EQUIPMENT_BOX, x: 605, y: 112 },
+                { id: "l4_s10", type: SUPPLY_TYPES.MEDICAL_EQUIPMENT_BOX, x: 605, y: 392 }
+            ],
+            roadblockSlots: [
+                { x: 455, y: 245, w: 48, h: 24 },
+                { x: 740, y: 175, w: 48, h: 24 },
+                { x: 740, y: 320, w: 48, h: 24 },
+                { x: 560, y: 250, w: 28, h: 40 }
+            ],
+            movingObstacles: [
+                { type: "PATROL_VEHICLE", x: 240, y: 108, endX: 690, endY: 108, w: 40, h: 24, speed: 120 },
+                { type: "PATROL_VEHICLE", x: 690, y: 388, endX: 240, endY: 388, w: 40, h: 24, speed: 115 }
             ]
         }
     },

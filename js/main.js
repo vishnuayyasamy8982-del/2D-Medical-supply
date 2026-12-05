@@ -27,6 +27,9 @@ export function initApp() {
         },
         onMissionCompleted: (progress) => {
             ui.showMissionCompleted(progress);
+        },
+        onMissionFailed: () => {
+            ui.showMissionFailed();
         }
     });
 

@@ -27,7 +27,10 @@ export class GameEngine {
         this.movingObstacleSystem = new MovingObstacleSystem();
         this.onSupplyCollected = config.onSupplyCollected || null;
         this.onMissionCompleted = config.onMissionCompleted || null;
+        this.onMissionFailed = config.onMissionFailed || null;
         this.activeLevel = null;
+        this.remainingTime = null;
+        this.missionFailed = false;
         this.activeSupplies = [];
         this.activeColliders = [];
         this.isInitialized = false;
@@ -132,6 +135,17 @@ export class GameEngine {
 
             this.bgOffset = (this.bgOffset + 0.35) % 48;
             if (this.activeLevel && this.activeLevel.map) {
+                if (!this.deliverySystem.missionCompleted && !this.missionFailed && this.remainingTime !== null) {
+                    this.remainingTime = Math.max(0, this.remainingTime - deltaSeconds);
+                    if (this.remainingTime <= 0) {
+                        this.missionFailed = true;
+                        this.clearInputState();
+                        this.emitHudUpdate();
+                        if (typeof this.onMissionFailed === "function") {
+                            this.onMissionFailed();
+                        }
+                    }
+                }
                 this.movingObstacleSystem.update(deltaSeconds);
                 const combinedColliders = [
                     ...this.activeColliders,
@@ -191,6 +205,8 @@ export class GameEngine {
             return;
         }
         this.activeLevel = level;
+        this.missionFailed = false;
+        this.remainingTime = level.timeLimitSeconds ?? null;
         this.activeSupplies = createLevelSupplies(level.map?.supplies || []);
         this.activeColliders = buildMapColliders(level.map);
         this.collectionSystem.reset();
@@ -215,13 +231,16 @@ export class GameEngine {
             const elapsedSeconds = this.deliverySystem.missionCompleted
                 ? this.deliverySystem.completionTimeSeconds
                 : Math.max(0, (performance.now() - this.deliverySystem.startTime) / 1000);
+            const displaySeconds = this.remainingTime !== null ? this.remainingTime : elapsedSeconds;
+            const isLowTime = this.remainingTime !== null && this.remainingTime <= 30;
 
             this.onSupplyCollected({
                 ...summary,
                 ...progress,
                 levelName: this.activeLevel?.name || "Level 1",
-                missionName: this.activeLevel?.description || "Emergency Dispatch",
-                elapsedSeconds,
+                missionName: this.activeLevel?.missionName || this.activeLevel?.description || "Emergency Dispatch",
+                elapsedSeconds: displaySeconds,
+                isLowTime,
                 health: 100,
                 nearbyZone: this.deliverySystem.activeZone?.label || null
             });
