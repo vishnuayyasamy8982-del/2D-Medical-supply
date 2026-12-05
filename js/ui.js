@@ -30,6 +30,13 @@ export class UIController {
         this.settingsFeedback = document.getElementById("settingsFeedback");
         this.exitMessage = document.getElementById("exitMessage");
 
+        this.gameHud = document.getElementById("gameHud");
+        this.hudFirstAid = document.getElementById("hudFirstAid");
+        this.hudMedicine = document.getElementById("hudMedicine");
+        this.hudInjection = document.getElementById("hudInjection");
+        this.hudEquipment = document.getElementById("hudEquipment");
+        this.hudTotal = document.getElementById("hudTotal");
+
         this.bindEvents();
         this.renderLevelCards();
     }
@@ -66,6 +73,10 @@ export class UIController {
         });
 
         document.getElementById("btnBackFromSettings")?.addEventListener("click", () => {
+            this.showMainMenu();
+        });
+
+        document.getElementById("btnHudMenu")?.addEventListener("click", () => {
             this.showMainMenu();
         });
 
@@ -136,6 +147,7 @@ export class UIController {
                     return;
                 }
                 this.showOverlay(null);
+                this.setHudVisible(true);
                 if (typeof this.onSelectLevel === "function") {
                     this.onSelectLevel(level);
                 }
@@ -173,6 +185,7 @@ export class UIController {
      * Displays the Main Menu.
      */
     showMainMenu() {
+        this.setHudVisible(false);
         if (typeof this.onReturnToMenu === "function") {
             this.onReturnToMenu();
         }
@@ -183,6 +196,28 @@ export class UIController {
             this.settingsFeedback.textContent = "";
         }
         this.showOverlay(this.mainMenu);
+    }
+
+    /**
+     * Shows or hides the in-game supply HUD.
+     * @param {boolean} visible
+     */
+    setHudVisible(visible) {
+        if (this.gameHud) {
+            this.gameHud.classList.toggle("is-hidden", !visible);
+        }
+    }
+
+    /**
+     * Updates the HUD supply counts.
+     * @param {{ firstAid: number, medicine: number, injection: number, equipment: number, total: number }} summary
+     */
+    updateHud(summary) {
+        if (this.hudFirstAid) this.hudFirstAid.textContent = String(summary.firstAid);
+        if (this.hudMedicine) this.hudMedicine.textContent = String(summary.medicine);
+        if (this.hudInjection) this.hudInjection.textContent = String(summary.injection);
+        if (this.hudEquipment) this.hudEquipment.textContent = String(summary.equipment);
+        if (this.hudTotal) this.hudTotal.textContent = String(summary.total);
     }
 
     /**

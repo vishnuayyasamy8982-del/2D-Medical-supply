@@ -20,7 +20,12 @@ export function initApp() {
             engine.clearLevelEnvironment();
         }
     });
-    const engine = new GameEngine(canvas, { levels: LEVELS });
+    const engine = new GameEngine(canvas, {
+        levels: LEVELS,
+        onSupplyCollected: (summary) => {
+            ui.updateHud(summary);
+        }
+    });
 
     ui.startLoading(() => {
         engine.initialize();

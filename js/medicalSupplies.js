@@ -105,6 +105,21 @@ export class MedicalSupplyItem {
             this.drawEquipmentBox(ctx, drawX, drawY, cx, cy);
         }
 
+        if (this.isPlayerNear) {
+            ctx.fillStyle = "rgba(15, 23, 42, 0.88)";
+            ctx.strokeStyle = "#38bdf8";
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.roundRect(cx - 10, drawY - 18, 20, 14, 4);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = "#f8fafc";
+            ctx.font = "700 9px system-ui, -apple-system, sans-serif";
+            ctx.textAlign = "center";
+            ctx.fillText("E", cx, drawY - 8);
+        }
+
         ctx.restore();
     }
 

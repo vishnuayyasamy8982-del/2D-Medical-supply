@@ -18,6 +18,24 @@
             <div class="canvas-wrapper">
                 <canvas id="gameCanvas" width="960" height="540" aria-label="G0994 - Medical Supply Game Canvas"></canvas>
 
+                <!-- In-Game HUD -->
+                <aside id="gameHud" class="game-hud is-hidden" aria-label="Medical Supplies HUD">
+                    <div class="hud-header">
+                        <span class="hud-title">MEDICAL SUPPLIES</span>
+                        <button id="btnHudMenu" class="hud-menu-btn" type="button">Menu</button>
+                    </div>
+                    <ul class="hud-list">
+                        <li><span>First Aid Kit:</span> <strong id="hudFirstAid">0</strong></li>
+                        <li><span>Medicine Box:</span> <strong id="hudMedicine">0</strong></li>
+                        <li><span>Injection Box:</span> <strong id="hudInjection">0</strong></li>
+                        <li><span>Equipment Box:</span> <strong id="hudEquipment">0</strong></li>
+                    </ul>
+                    <div class="hud-total">
+                        <span>Total Collected:</span>
+                        <strong id="hudTotal">0</strong>
+                    </div>
+                </aside>
+
                 <!-- Main Menu Screen -->
                 <section id="mainMenu" class="menu-overlay is-hidden" aria-label="Main Menu">
                     <div class="menu-bg-glow" aria-hidden="true"></div>

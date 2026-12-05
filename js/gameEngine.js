@@ -1,6 +1,7 @@
 import { EnvironmentRenderer } from "./environment.js";
 import { Player } from "./player.js";
 import { createLevelSupplies } from "./medicalSupplies.js";
+import { CollectionSystem } from "./collectionSystem.js";
 
 /**
  * Core canvas and loop foundation for G0994 - MEDICAL SUPPLY.
@@ -16,6 +17,8 @@ export class GameEngine {
         this.levels = config.levels || [];
         this.environment = new EnvironmentRenderer();
         this.player = new Player({ x: 110, y: 254, direction: "right" });
+        this.collectionSystem = new CollectionSystem();
+        this.onSupplyCollected = config.onSupplyCollected || null;
         this.activeLevel = null;
         this.activeSupplies = [];
         this.isInitialized = false;
@@ -43,6 +46,8 @@ export class GameEngine {
                     event.preventDefault();
                 }
                 this.pressedKeys.add(event.code);
+            } else if (event.code === "KeyE" && !event.repeat && this.activeLevel) {
+                this.handleCollectAction();
             }
         });
 
@@ -126,6 +131,7 @@ export class GameEngine {
                 for (const item of this.activeSupplies) {
                     item.update(this.player);
                 }
+                this.collectionSystem.update(deltaSeconds);
                 this.environment.render(
                     this.ctx,
                     this.canvas.width,
@@ -135,6 +141,7 @@ export class GameEngine {
                     this.player,
                     this.activeSupplies
                 );
+                this.collectionSystem.renderFeedback(this.ctx);
             } else {
                 this.renderAnimatedBackground(now);
             }
@@ -155,9 +162,23 @@ export class GameEngine {
         }
         this.activeLevel = level;
         this.activeSupplies = createLevelSupplies(level.map?.supplies || []);
+        this.collectionSystem.reset();
         this.player.setPosition(110, 254);
         this.player.setAnimationState("idle");
         this.player.setDirection("right");
+        if (typeof this.onSupplyCollected === "function") {
+            this.onSupplyCollected(this.collectionSystem.getSummary());
+        }
+    }
+
+    /**
+     * Handles pressing E to collect the nearest highlighted medical supply.
+     */
+    handleCollectAction() {
+        const collected = this.collectionSystem.collectNearest(this.activeSupplies, this.player);
+        if (collected && typeof this.onSupplyCollected === "function") {
+            this.onSupplyCollected(this.collectionSystem.getSummary());
+        }
     }
 
     /**
@@ -166,6 +187,7 @@ export class GameEngine {
     clearLevelEnvironment() {
         this.activeLevel = null;
         this.activeSupplies = [];
+        this.collectionSystem.reset();
         this.clearInputState();
     }
 
