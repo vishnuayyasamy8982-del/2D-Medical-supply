@@ -30,3 +30,10 @@
 1. Open the `Medical-Supply-G0994` folder in VS Code.
 2. Install/use the **Live Server** extension (or run `npx serve` / `python -m http.server`).
 3. Right-click `index.html` and select **Open with Live Server**.
+
+## Controls & Verification
+
+- **Move:** `WASD` or `Arrow Keys`
+- **Collect / Deliver:** `E`
+- **Progression:** Sequential unlocking across all 5 levels saved in `localStorage`.
+- **Syntax Check:** All 15 ES6 modules verified with `node --check`.
