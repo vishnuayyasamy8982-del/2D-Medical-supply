@@ -72,11 +72,45 @@ export class Player {
     }
 
     /**
-     * Advances animation timer.
+     * Advances movement and animation state.
      * @param {number} deltaSeconds
+     * @param {{ x: number, y: number }} [inputVector={ x: 0, y: 0 }]
+     * @param {{ width: number, height: number }} [bounds={ width: 960, height: 540 }]
      */
-    update(deltaSeconds) {
+    update(deltaSeconds, inputVector = { x: 0, y: 0 }, bounds = { width: 960, height: 540 }) {
         this.animationTime += deltaSeconds;
+
+        let dx = inputVector.x || 0;
+        let dy = inputVector.y || 0;
+
+        if (dx !== 0 || dy !== 0) {
+            const length = Math.hypot(dx, dy);
+            dx /= length;
+            dy /= length;
+
+            this.velocityX = dx * this.speed;
+            this.velocityY = dy * this.speed;
+
+            this.x += this.velocityX * deltaSeconds;
+            this.y += this.velocityY * deltaSeconds;
+
+            // Clamp within playable map boundaries
+            const maxX = Math.max(0, bounds.width - this.width);
+            const maxY = Math.max(0, bounds.height - this.height);
+            this.x = Math.max(0, Math.min(maxX, this.x));
+            this.y = Math.max(0, Math.min(maxY, this.y));
+
+            // Update facing direction and walking animation
+            if (Math.abs(dx) >= Math.abs(dy)) {
+                this.setAnimationState(dx > 0 ? "walk_right" : "walk_left");
+            } else {
+                this.setAnimationState(dy > 0 ? "walk_down" : "walk_up");
+            }
+        } else {
+            this.velocityX = 0;
+            this.velocityY = 0;
+            this.setAnimationState("idle");
+        }
     }
 
     /**

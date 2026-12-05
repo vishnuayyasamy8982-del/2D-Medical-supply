@@ -20,6 +20,78 @@ export class GameEngine {
         this.animationFrameId = null;
         this.lastTimestamp = 0;
         this.bgOffset = 0;
+
+        this.pressedKeys = new Set();
+        this.touchVector = { x: 0, y: 0 };
+        this.bindInputEvents();
+    }
+
+    /**
+     * Binds keyboard and focus-loss events for responsive movement.
+     */
+    bindInputEvents() {
+        const movementKeys = new Set([
+            "KeyW", "KeyA", "KeyS", "KeyD",
+            "ArrowUp", "ArrowLeft", "ArrowDown", "ArrowRight"
+        ]);
+
+        window.addEventListener("keydown", (event) => {
+            if (movementKeys.has(event.code)) {
+                if (this.activeLevel) {
+                    event.preventDefault();
+                }
+                this.pressedKeys.add(event.code);
+            }
+        });
+
+        window.addEventListener("keyup", (event) => {
+            this.pressedKeys.delete(event.code);
+        });
+
+        window.addEventListener("blur", () => {
+            this.clearInputState();
+        });
+
+        document.addEventListener("visibilitychange", () => {
+            if (document.hidden) {
+                this.clearInputState();
+            }
+        });
+    }
+
+    /**
+     * Clears all active keyboard and touch inputs.
+     */
+    clearInputState() {
+        this.pressedKeys.clear();
+        this.touchVector.x = 0;
+        this.touchVector.y = 0;
+    }
+
+    /**
+     * Sets a normalized or raw input vector for future mobile touch controls.
+     * @param {number} x
+     * @param {number} y
+     */
+    setTouchInputVector(x, y) {
+        this.touchVector.x = x;
+        this.touchVector.y = y;
+    }
+
+    /**
+     * Computes the combined movement vector from keyboard and touch inputs.
+     * @returns {{ x: number, y: number }}
+     */
+    getMovementVector() {
+        let x = this.touchVector.x;
+        let y = this.touchVector.y;
+
+        if (this.pressedKeys.has("KeyA") || this.pressedKeys.has("ArrowLeft")) x -= 1;
+        if (this.pressedKeys.has("KeyD") || this.pressedKeys.has("ArrowRight")) x += 1;
+        if (this.pressedKeys.has("KeyW") || this.pressedKeys.has("ArrowUp")) y -= 1;
+        if (this.pressedKeys.has("KeyS") || this.pressedKeys.has("ArrowDown")) y += 1;
+
+        return { x, y };
     }
 
     /**
@@ -44,7 +116,11 @@ export class GameEngine {
 
             this.bgOffset = (this.bgOffset + 0.35) % 48;
             if (this.activeLevel && this.activeLevel.map) {
-                this.player.update(deltaSeconds);
+                this.player.update(
+                    deltaSeconds,
+                    this.getMovementVector(),
+                    { width: this.canvas.width, height: this.canvas.height }
+                );
                 this.environment.render(
                     this.ctx,
                     this.canvas.width,
@@ -82,6 +158,7 @@ export class GameEngine {
      */
     clearLevelEnvironment() {
         this.activeLevel = null;
+        this.clearInputState();
     }
 
     /**
