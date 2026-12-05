@@ -56,6 +56,38 @@ export class UIController {
         this.hudNotification = document.getElementById("hudNotification");
         this.hudNotificationTimer = null;
 
+        this.tutorialStepBadge = document.getElementById("tutorialStepBadge");
+        this.tutorialTitle = document.getElementById("tutorialTitle");
+        this.tutorialBody = document.getElementById("tutorialBody");
+        this.btnTutPrev = document.getElementById("btnTutPrev");
+        this.btnTutNext = document.getElementById("btnTutNext");
+        this.tutorialStep = 0;
+        this.tutorialSteps = [
+            {
+                title: "PLAYER MOVEMENT",
+                html: `<p>Use <strong>WASD</strong> or <strong>Arrow Keys</strong> to move your emergency worker in any direction, including diagonals.</p>
+                       <div class="tutorial-keys"><span class="keycap">W</span><span class="keycap">A</span><span class="keycap">S</span><span class="keycap">D</span><span class="keycap">↑ ↓ ← →</span></div>`
+            },
+            {
+                title: "COLLECTING SUPPLIES",
+                html: `<p>Approach any glowing medical supply (First Aid Kit, Medicine Box, Injection Box, Equipment Box) and press <strong>E</strong> to collect it.</p>
+                       <div class="tutorial-keys"><span class="keycap">E</span> <span>Collect Highlighted Supply</span></div>`
+            },
+            {
+                title: "DELIVERING TO HOSPITALS",
+                html: `<p>Enter a green pulsing <strong>Hospital Delivery Zone</strong> and press <strong>E</strong> to deliver your carried supplies and update mission progress.</p>
+                       <div class="tutorial-keys"><span class="keycap">E</span> <span>Deliver at Hospital Zone</span></div>`
+            },
+            {
+                title: "ROADBLOCKS & HAZARDS",
+                html: `<p>Watch for dynamic roadblocks (fallen trees, barriers, broken vehicles) and moving patrol vehicles. Use alternative routes to reach every hospital.</p>`
+            },
+            {
+                title: "HEALTH & MISSION TIMERS",
+                html: `<p>Monitor your <strong>Player Health</strong>, <strong>Delivery Progress Bar</strong>, and <strong>Countdown Timer</strong> in the HUD. Complete all deliveries before time expires!</p>`
+            }
+        ];
+
         this.missionCompleteModal = document.getElementById("missionCompleteModal");
         this.missionFailedModal = document.getElementById("missionFailedModal");
         this.completeTitle = this.missionCompleteModal?.querySelector(".panel-title");
@@ -81,7 +113,29 @@ export class UIController {
         });
 
         document.getElementById("btnHowToPlay")?.addEventListener("click", () => {
-            this.showOverlay(this.howToPlayModal);
+            this.openTutorial(0);
+        });
+
+        document.getElementById("btnHudHelp")?.addEventListener("click", () => {
+            this.openTutorial(0);
+        });
+
+        this.btnTutPrev?.addEventListener("click", () => {
+            if (this.tutorialStep > 0) {
+                this.openTutorial(this.tutorialStep - 1);
+            }
+        });
+
+        this.btnTutNext?.addEventListener("click", () => {
+            if (this.tutorialStep < this.tutorialSteps.length - 1) {
+                this.openTutorial(this.tutorialStep + 1);
+            } else {
+                this.completeTutorial();
+            }
+        });
+
+        document.getElementById("btnTutSkip")?.addEventListener("click", () => {
+            this.completeTutorial();
         });
 
         document.getElementById("btnSettings")?.addEventListener("click", () => {
@@ -287,6 +341,44 @@ export class UIController {
         if (target) {
             target.classList.remove("is-hidden");
         }
+    }
+
+    /**
+     * Opens the interactive tutorial at the given step index.
+     * @param {number} stepIndex
+     */
+    openTutorial(stepIndex = 0) {
+        this.tutorialStep = Math.max(0, Math.min(this.tutorialSteps.length - 1, stepIndex));
+        const step = this.tutorialSteps[this.tutorialStep];
+
+        if (this.tutorialStepBadge) {
+            this.tutorialStepBadge.textContent = `TUTORIAL • STEP ${this.tutorialStep + 1} OF ${this.tutorialSteps.length}`;
+        }
+        if (this.tutorialTitle) {
+            this.tutorialTitle.textContent = step.title;
+        }
+        if (this.tutorialBody) {
+            this.tutorialBody.innerHTML = step.html;
+        }
+        if (this.btnTutPrev) {
+            this.btnTutPrev.disabled = this.tutorialStep === 0;
+        }
+        if (this.btnTutNext) {
+            this.btnTutNext.textContent = this.tutorialStep === this.tutorialSteps.length - 1 ? "Finish ✓" : "Next →";
+        }
+        this.showOverlay(this.howToPlayModal);
+    }
+
+    /**
+     * Saves tutorial completion status and returns to the previous view.
+     */
+    completeTutorial() {
+        try {
+            window.localStorage.setItem("g0994_tutorial_completed", "true");
+        } catch {
+            // Ignore storage errors
+        }
+        this.showOverlay(this.gameHud && !this.gameHud.classList.contains("is-hidden") ? null : this.mainMenu);
     }
 
     /**

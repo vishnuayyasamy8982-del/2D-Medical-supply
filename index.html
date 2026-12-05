@@ -27,6 +27,7 @@
                         </div>
                         <div class="hud-top-right">
                             <span id="hudTimer" class="hud-timer">00:00</span>
+                            <button id="btnHudHelp" class="hud-menu-btn" type="button">Help</button>
                             <button id="btnHudRestart" class="hud-menu-btn" type="button">Restart</button>
                             <button id="btnHudMenu" class="hud-menu-btn" type="button">Menu</button>
                         </div>
@@ -121,22 +122,22 @@
                     </div>
                 </section>
 
-                <!-- How To Play Modal -->
-                <section id="howToPlayModal" class="menu-overlay is-hidden" aria-label="How To Play">
+                <!-- Interactive Tutorial & Help Modal -->
+                <section id="howToPlayModal" class="menu-overlay is-hidden" aria-label="Interactive Tutorial">
                     <div class="panel-card">
                         <div class="panel-header">
                             <div>
-                                <span class="panel-kicker">BRIEFING</span>
-                                <h2 class="panel-title">HOW TO PLAY</h2>
+                                <span id="tutorialStepBadge" class="panel-kicker">TUTORIAL • STEP 1 OF 5</span>
+                                <h2 id="tutorialTitle" class="panel-title">PLAYER MOVEMENT</h2>
                             </div>
                             <button id="btnBackFromHowToPlay" class="btn-back" type="button">← Back</button>
                         </div>
-                        <ul class="instructions-list">
-                            <li><strong>Objective:</strong> Collect critical medical supplies and deliver them to designated emergency zones.</li>
-                            <li><strong>Roadblocks:</strong> Watch for blocked roads and reroute quickly to avoid delays.</li>
-                            <li><strong>Progression:</strong> Complete each level to unlock the next stage across all 5 emergency operations.</li>
-                            <li><strong>Time &amp; Hazards:</strong> Later levels introduce moving obstacles, changing layouts, and strict countdowns.</li>
-                        </ul>
+                        <div id="tutorialBody" class="tutorial-body"></div>
+                        <div class="tutorial-controls">
+                            <button id="btnTutPrev" class="btn-back" type="button">← Prev</button>
+                            <button id="btnTutSkip" class="btn-back" type="button">Skip Tutorial</button>
+                            <button id="btnTutNext" class="menu-btn menu-btn-primary" style="width: auto; padding: 8px 16px;" type="button">Next →</button>
+                        </div>
                     </div>
                 </section>
 

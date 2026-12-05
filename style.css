@@ -697,3 +697,39 @@ body {
     opacity: 0;
     visibility: hidden;
 }
+
+/* === Phase 22 Interactive Tutorial === */
+.tutorial-body {
+    min-height: 110px;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: #cbd5e1;
+}
+
+.tutorial-keys {
+    display: flex;
+    gap: 6px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+}
+
+.keycap {
+    display: inline-block;
+    padding: 4px 10px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #f8fafc;
+    background: #1e293b;
+    border: 1px solid rgba(148, 163, 184, 0.45);
+    border-radius: 6px;
+    box-shadow: 0 2px 0 rgba(15, 23, 42, 0.9);
+}
+
+.tutorial-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 16px;
+}
