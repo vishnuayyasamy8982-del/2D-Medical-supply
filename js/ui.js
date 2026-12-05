@@ -359,7 +359,9 @@ export class UIController {
      */
     showMissionCompleted(progress) {
         if (this.completeTitle) {
-            this.completeTitle.textContent = `${(this.pendingLevel?.name || "LEVEL 1").toUpperCase()} COMPLETED`;
+            this.completeTitle.textContent = this.pendingLevel?.id === 5
+                ? "CITYWIDE EMERGENCY RESOLVED!"
+                : `${(this.pendingLevel?.name || "LEVEL 1").toUpperCase()} COMPLETED`;
         }
         if (this.completeDelivered) {
             this.completeDelivered.textContent = String(progress.delivered ?? 0);
@@ -367,7 +369,7 @@ export class UIController {
         if (this.completeTime) {
             this.completeTime.textContent = `${(progress.completionTimeSeconds ?? 0).toFixed(1)}s`;
         }
-        if (this.pendingLevel?.id >= 1 && this.pendingLevel?.id <= 4) {
+        if (this.pendingLevel?.id >= 1 && this.pendingLevel?.id <= 5) {
             try {
                 window.localStorage.setItem(`g0994_level${this.pendingLevel.id}_completed`, "true");
             } catch {

@@ -222,34 +222,69 @@ export const LEVELS = Object.freeze([
     {
         id: 5,
         name: "Level 5",
-        description: "Advanced emergency delivery challenge with dynamic roadblocks and limited time.",
+        missionName: "CITYWIDE MEDICAL EMERGENCY",
+        description: "Collect 4 First Aid Kits, 4 Medicine Boxes, 3 Injection Boxes, and 3 Equipment Boxes (14 total) and deliver them to Central, West, and East Hospitals before the deadline.",
         unlocked: false,
+        timeLimitSeconds: 150,
+        playerStart: { x: 60, y: 252 },
         map: {
             roads: [
-                { x: 45, y: 95, w: 870, h: 60 },
-                { x: 45, y: 240, w: 870, h: 60 },
-                { x: 45, y: 385, w: 870, h: 60 },
-                { x: 160, y: 60, w: 60, h: 420 },
-                { x: 450, y: 60, w: 60, h: 420 },
-                { x: 740, y: 60, w: 60, h: 420 }
+                { x: 45, y: 90, w: 870, h: 56 },
+                { x: 45, y: 235, w: 870, h: 56 },
+                { x: 45, y: 380, w: 870, h: 56 },
+                { x: 160, y: 90, w: 56, h: 346 },
+                { x: 450, y: 90, w: 56, h: 346 },
+                { x: 740, y: 90, w: 56, h: 346 }
             ],
             buildings: [
-                { type: "warehouse", x: 50, y: 170, w: 90, h: 60 },
-                { type: "hospital", x: 820, y: 310, w: 105, h: 65 }
+                { type: "warehouse", x: 50, y: 160, w: 95, h: 60 },
+                { type: "hospital", x: 425, y: 160, w: 105, h: 60 },
+                { type: "hospital", x: 815, y: 160, w: 100, h: 60 },
+                { type: "hospital", x: 815, y: 305, w: 100, h: 60 },
+                { type: "city", x: 240, y: 160, w: 165, h: 60, color: "#475569" },
+                { type: "city", x: 550, y: 160, w: 165, h: 60, color: "#334155" },
+                { type: "house", x: 240, y: 305, w: 80, h: 60, color: "#b45309" },
+                { type: "house", x: 335, y: 305, w: 80, h: 60, color: "#9a3412" },
+                { type: "city", x: 550, y: 305, w: 165, h: 60, color: "#475569" }
             ],
             trees: [
-                { x: 330, y: 195, r: 14 },
-                { x: 620, y: 340, r: 14 }
+                { x: 95, y: 330, r: 15 },
+                { x: 480, y: 55, r: 14 },
+                { x: 480, y: 465, r: 14 },
+                { x: 865, y: 55, r: 14 }
             ],
             obstacles: [],
             deliveryZones: [
-                { x: 815, y: 190, w: 105, h: 36, label: "EMERGENCY ZONE" }
+                { x: 425, y: 245, w: 105, h: 36, label: "Central Hospital" },
+                { x: 810, y: 95, w: 105, h: 36, label: "East Hospital" },
+                { x: 810, y: 390, w: 105, h: 36, label: "West Hospital" }
             ],
             supplies: [
-                { id: "l5_s1", type: SUPPLY_TYPES.FIRST_AID_KIT, x: 175, y: 112 },
-                { id: "l5_s2", type: SUPPLY_TYPES.MEDICINE_BOX, x: 468, y: 112 },
-                { id: "l5_s3", type: SUPPLY_TYPES.EMERGENCY_INJECTION_BOX, x: 468, y: 402 },
-                { id: "l5_s4", type: SUPPLY_TYPES.MEDICAL_EQUIPMENT_BOX, x: 755, y: 256 }
+                { id: "l5_s1", type: SUPPLY_TYPES.FIRST_AID_KIT, x: 175, y: 106 },
+                { id: "l5_s2", type: SUPPLY_TYPES.FIRST_AID_KIT, x: 175, y: 250 },
+                { id: "l5_s3", type: SUPPLY_TYPES.FIRST_AID_KIT, x: 175, y: 396 },
+                { id: "l5_s4", type: SUPPLY_TYPES.FIRST_AID_KIT, x: 290, y: 106 },
+                { id: "l5_s5", type: SUPPLY_TYPES.MEDICINE_BOX, x: 290, y: 250 },
+                { id: "l5_s6", type: SUPPLY_TYPES.MEDICINE_BOX, x: 290, y: 396 },
+                { id: "l5_s7", type: SUPPLY_TYPES.MEDICINE_BOX, x: 465, y: 106 },
+                { id: "l5_s8", type: SUPPLY_TYPES.MEDICINE_BOX, x: 465, y: 396 },
+                { id: "l5_s9", type: SUPPLY_TYPES.EMERGENCY_INJECTION_BOX, x: 600, y: 106 },
+                { id: "l5_s10", type: SUPPLY_TYPES.EMERGENCY_INJECTION_BOX, x: 600, y: 250 },
+                { id: "l5_s11", type: SUPPLY_TYPES.EMERGENCY_INJECTION_BOX, x: 600, y: 396 },
+                { id: "l5_s12", type: SUPPLY_TYPES.MEDICAL_EQUIPMENT_BOX, x: 750, y: 175 },
+                { id: "l5_s13", type: SUPPLY_TYPES.MEDICAL_EQUIPMENT_BOX, x: 750, y: 325 },
+                { id: "l5_s14", type: SUPPLY_TYPES.MEDICAL_EQUIPMENT_BOX, x: 375, y: 250 }
+            ],
+            roadblockSlots: [
+                { x: 455, y: 325, w: 46, h: 24 },
+                { x: 745, y: 248, w: 46, h: 24 },
+                { x: 540, y: 250, w: 28, h: 38 },
+                { x: 240, y: 392, w: 28, h: 38 }
+            ],
+            movingObstacles: [
+                { type: "PATROL_VEHICLE", x: 225, y: 104, endX: 700, endY: 104, w: 40, h: 24, speed: 130 },
+                { type: "PATROL_VEHICLE", x: 700, y: 392, endX: 225, endY: 392, w: 40, h: 24, speed: 125 },
+                { type: "MOVING_BARRIER", x: 458, y: 155, endX: 458, endY: 225, w: 42, h: 16, speed: 80 }
             ]
         }
     }
