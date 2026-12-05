@@ -34,7 +34,9 @@ export const LEVELS = Object.freeze([
             ],
             obstacles: [],
             deliveryZones: [
-                { x: 765, y: 205, w: 110, h: 36, label: "DELIVERY ZONE" }
+                { x: 765, y: 205, w: 120, h: 36, label: "Main Hospital" },
+                { x: 200, y: 395, w: 145, h: 36, label: "Emergency Medical Center" },
+                { x: 645, y: 395, w: 145, h: 36, label: "Patient Rescue Station" }
             ],
             supplies: [
                 { id: "l1_s1", type: SUPPLY_TYPES.FIRST_AID_KIT, x: 242, y: 256 },

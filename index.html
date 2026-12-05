@@ -34,6 +34,11 @@
                         <span>Total Collected:</span>
                         <strong id="hudTotal">0</strong>
                     </div>
+                    <div class="hud-delivery">
+                        <div><span>Delivered:</span> <strong id="hudDelivered">0</strong></div>
+                        <div><span>Remaining:</span> <strong id="hudRemaining">0</strong></div>
+                        <div><span>Progress:</span> <strong id="hudProgress">0%</strong></div>
+                    </div>
                 </aside>
 
                 <!-- Main Menu Screen -->
@@ -126,6 +131,19 @@
                             </label>
                         </div>
                         <p id="settingsFeedback" class="panel-feedback" role="status" aria-live="polite"></p>
+                    </div>
+                </section>
+
+                <!-- Mission Completed Modal -->
+                <section id="missionCompleteModal" class="menu-overlay is-hidden" aria-label="Mission Completed">
+                    <div class="panel-card panel-card-compact">
+                        <span class="panel-kicker">OPERATION SUCCESSFUL</span>
+                        <h2 class="panel-title">MISSION COMPLETED</h2>
+                        <div class="completion-stats">
+                            <p>Delivered Supplies: <strong id="completeDelivered">0</strong></p>
+                            <p>Completion Time: <strong id="completeTime">0.0s</strong></p>
+                        </div>
+                        <button id="btnContinueMission" class="menu-btn menu-btn-primary" type="button">CONTINUE</button>
                     </div>
                 </section>
 

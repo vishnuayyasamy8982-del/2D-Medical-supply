@@ -24,6 +24,9 @@ export function initApp() {
         levels: LEVELS,
         onSupplyCollected: (summary) => {
             ui.updateHud(summary);
+        },
+        onMissionCompleted: (progress) => {
+            ui.showMissionCompleted(progress);
         }
     });
 

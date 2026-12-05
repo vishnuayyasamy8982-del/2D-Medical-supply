@@ -36,6 +36,13 @@ export class UIController {
         this.hudInjection = document.getElementById("hudInjection");
         this.hudEquipment = document.getElementById("hudEquipment");
         this.hudTotal = document.getElementById("hudTotal");
+        this.hudDelivered = document.getElementById("hudDelivered");
+        this.hudRemaining = document.getElementById("hudRemaining");
+        this.hudProgress = document.getElementById("hudProgress");
+
+        this.missionCompleteModal = document.getElementById("missionCompleteModal");
+        this.completeDelivered = document.getElementById("completeDelivered");
+        this.completeTime = document.getElementById("completeTime");
 
         this.bindEvents();
         this.renderLevelCards();
@@ -77,6 +84,10 @@ export class UIController {
         });
 
         document.getElementById("btnHudMenu")?.addEventListener("click", () => {
+            this.showMainMenu();
+        });
+
+        document.getElementById("btnContinueMission")?.addEventListener("click", () => {
             this.showMainMenu();
         });
 
@@ -167,6 +178,7 @@ export class UIController {
             this.levelSelectScreen,
             this.howToPlayModal,
             this.settingsModal,
+            this.missionCompleteModal,
             this.exitModal
         ];
 
@@ -213,11 +225,28 @@ export class UIController {
      * @param {{ firstAid: number, medicine: number, injection: number, equipment: number, total: number }} summary
      */
     updateHud(summary) {
-        if (this.hudFirstAid) this.hudFirstAid.textContent = String(summary.firstAid);
-        if (this.hudMedicine) this.hudMedicine.textContent = String(summary.medicine);
-        if (this.hudInjection) this.hudInjection.textContent = String(summary.injection);
-        if (this.hudEquipment) this.hudEquipment.textContent = String(summary.equipment);
-        if (this.hudTotal) this.hudTotal.textContent = String(summary.total);
+        if (this.hudFirstAid) this.hudFirstAid.textContent = String(summary.firstAid ?? 0);
+        if (this.hudMedicine) this.hudMedicine.textContent = String(summary.medicine ?? 0);
+        if (this.hudInjection) this.hudInjection.textContent = String(summary.injection ?? 0);
+        if (this.hudEquipment) this.hudEquipment.textContent = String(summary.equipment ?? 0);
+        if (this.hudTotal) this.hudTotal.textContent = String(summary.total ?? 0);
+        if (this.hudDelivered) this.hudDelivered.textContent = String(summary.delivered ?? 0);
+        if (this.hudRemaining) this.hudRemaining.textContent = String(summary.remaining ?? 0);
+        if (this.hudProgress) this.hudProgress.textContent = `${summary.percent ?? 0}%`;
+    }
+
+    /**
+     * Displays the Mission Completed modal with delivery stats.
+     * @param {{ delivered: number, completionTimeSeconds: number }} progress
+     */
+    showMissionCompleted(progress) {
+        if (this.completeDelivered) {
+            this.completeDelivered.textContent = String(progress.delivered ?? 0);
+        }
+        if (this.completeTime) {
+            this.completeTime.textContent = `${(progress.completionTimeSeconds ?? 0).toFixed(1)}s`;
+        }
+        this.showOverlay(this.missionCompleteModal);
     }
 
     /**

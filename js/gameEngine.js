@@ -3,6 +3,7 @@ import { Player } from "./player.js";
 import { createLevelSupplies } from "./medicalSupplies.js";
 import { CollectionSystem } from "./collectionSystem.js";
 import { buildMapColliders } from "./collisionSystem.js";
+import { DeliverySystem } from "./deliverySystem.js";
 
 /**
  * Core canvas and loop foundation for G0994 - MEDICAL SUPPLY.
@@ -19,7 +20,9 @@ export class GameEngine {
         this.environment = new EnvironmentRenderer();
         this.player = new Player({ x: 110, y: 254, direction: "right" });
         this.collectionSystem = new CollectionSystem();
+        this.deliverySystem = new DeliverySystem();
         this.onSupplyCollected = config.onSupplyCollected || null;
+        this.onMissionCompleted = config.onMissionCompleted || null;
         this.activeLevel = null;
         this.activeSupplies = [];
         this.activeColliders = [];
@@ -135,6 +138,11 @@ export class GameEngine {
                     item.update(this.player);
                 }
                 this.collectionSystem.update(deltaSeconds);
+                this.deliverySystem.update(
+                    this.player,
+                    this.activeLevel.map.deliveryZones || [],
+                    deltaSeconds
+                );
                 this.environment.render(
                     this.ctx,
                     this.canvas.width,
@@ -145,6 +153,7 @@ export class GameEngine {
                     this.activeSupplies
                 );
                 this.collectionSystem.renderFeedback(this.ctx);
+                this.deliverySystem.renderFeedback(this.ctx);
             } else {
                 this.renderAnimatedBackground(now);
             }
@@ -167,21 +176,44 @@ export class GameEngine {
         this.activeSupplies = createLevelSupplies(level.map?.supplies || []);
         this.activeColliders = buildMapColliders(level.map);
         this.collectionSystem.reset();
+        this.deliverySystem.reset(this.activeSupplies.length);
         this.player.setPosition(110, 254);
         this.player.setAnimationState("idle");
         this.player.setDirection("right");
+        this.emitHudUpdate();
+    }
+
+    /**
+     * Emits combined collection and delivery progress to the HUD.
+     */
+    emitHudUpdate() {
         if (typeof this.onSupplyCollected === "function") {
-            this.onSupplyCollected(this.collectionSystem.getSummary());
+            const summary = this.collectionSystem.getSummary();
+            const progress = this.deliverySystem.getProgress(summary.total);
+            this.onSupplyCollected({ ...summary, ...progress });
         }
     }
 
     /**
-     * Handles pressing E to collect the nearest highlighted medical supply.
+     * Handles pressing E to deliver supplies (if in a delivery zone) or collect nearby supplies.
      */
     handleCollectAction() {
+        if (this.deliverySystem.activeZone) {
+            const result = this.deliverySystem.deliver(this.collectionSystem);
+            if (result) {
+                this.emitHudUpdate();
+                if (result.completed && typeof this.onMissionCompleted === "function") {
+                    this.onMissionCompleted(
+                        this.deliverySystem.getProgress(this.collectionSystem.totalCollected)
+                    );
+                }
+                return;
+            }
+        }
+
         const collected = this.collectionSystem.collectNearest(this.activeSupplies, this.player);
-        if (collected && typeof this.onSupplyCollected === "function") {
-            this.onSupplyCollected(this.collectionSystem.getSummary());
+        if (collected) {
+            this.emitHudUpdate();
         }
     }
 
