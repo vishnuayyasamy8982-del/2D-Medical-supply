@@ -1,3 +1,5 @@
+import { SUPPLY_TYPES } from "./medicalSupplies.js";
+
 /**
  * Scalable 5-level configuration registry with expandable 2D map layouts.
  * Coordinates are based on the 960x540 logical canvas.
@@ -33,6 +35,12 @@ export const LEVELS = Object.freeze([
             obstacles: [],
             deliveryZones: [
                 { x: 765, y: 205, w: 110, h: 36, label: "DELIVERY ZONE" }
+            ],
+            supplies: [
+                { id: "l1_s1", type: SUPPLY_TYPES.FIRST_AID_KIT, x: 242, y: 256 },
+                { id: "l1_s2", type: SUPPLY_TYPES.MEDICINE_BOX, x: 420, y: 258 },
+                { id: "l1_s3", type: SUPPLY_TYPES.EMERGENCY_INJECTION_BOX, x: 692, y: 140 },
+                { id: "l1_s4", type: SUPPLY_TYPES.MEDICAL_EQUIPMENT_BOX, x: 560, y: 255 }
             ]
         }
     },
@@ -62,6 +70,11 @@ export const LEVELS = Object.freeze([
             ],
             deliveryZones: [
                 { x: 815, y: 310, w: 105, h: 36, label: "DELIVERY ZONE" }
+            ],
+            supplies: [
+                { id: "l2_s1", type: SUPPLY_TYPES.FIRST_AID_KIT, x: 200, y: 130 },
+                { id: "l2_s2", type: SUPPLY_TYPES.MEDICINE_BOX, x: 340, y: 380 },
+                { id: "l2_s3", type: SUPPLY_TYPES.MEDICAL_EQUIPMENT_BOX, x: 620, y: 130 }
             ]
         }
     },
@@ -86,6 +99,11 @@ export const LEVELS = Object.freeze([
             obstacles: [],
             deliveryZones: [
                 { x: 760, y: 310, w: 110, h: 36, label: "DELIVERY ZONE" }
+            ],
+            supplies: [
+                { id: "l3_s1", type: SUPPLY_TYPES.EMERGENCY_INJECTION_BOX, x: 465, y: 130 },
+                { id: "l3_s2", type: SUPPLY_TYPES.FIRST_AID_KIT, x: 280, y: 256 },
+                { id: "l3_s3", type: SUPPLY_TYPES.MEDICAL_EQUIPMENT_BOX, x: 620, y: 254 }
             ]
         }
     },
@@ -112,6 +130,12 @@ export const LEVELS = Object.freeze([
             deliveryZones: [
                 { x: 765, y: 72, w: 110, h: 36, label: "ZONE A" },
                 { x: 765, y: 428, w: 110, h: 36, label: "ZONE B" }
+            ],
+            supplies: [
+                { id: "l4_s1", type: SUPPLY_TYPES.MEDICINE_BOX, x: 260, y: 140 },
+                { id: "l4_s2", type: SUPPLY_TYPES.EMERGENCY_INJECTION_BOX, x: 460, y: 140 },
+                { id: "l4_s3", type: SUPPLY_TYPES.FIRST_AID_KIT, x: 460, y: 370 },
+                { id: "l4_s4", type: SUPPLY_TYPES.MEDICAL_EQUIPMENT_BOX, x: 665, y: 370 }
             ]
         }
     },
@@ -140,6 +164,12 @@ export const LEVELS = Object.freeze([
             obstacles: [],
             deliveryZones: [
                 { x: 815, y: 190, w: 105, h: 36, label: "EMERGENCY ZONE" }
+            ],
+            supplies: [
+                { id: "l5_s1", type: SUPPLY_TYPES.FIRST_AID_KIT, x: 175, y: 112 },
+                { id: "l5_s2", type: SUPPLY_TYPES.MEDICINE_BOX, x: 468, y: 112 },
+                { id: "l5_s3", type: SUPPLY_TYPES.EMERGENCY_INJECTION_BOX, x: 468, y: 402 },
+                { id: "l5_s4", type: SUPPLY_TYPES.MEDICAL_EQUIPMENT_BOX, x: 755, y: 256 }
             ]
         }
     }

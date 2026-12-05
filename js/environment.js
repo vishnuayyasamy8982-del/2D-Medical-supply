@@ -13,12 +13,15 @@ export class EnvironmentRenderer {
      * @param {number} [timestamp=0]
      * @param {{ render: (ctx: CanvasRenderingContext2D) => void } | null} [player=null]
      */
-    render(ctx, width, height, mapData, timestamp = 0, player = null) {
+    render(ctx, width, height, mapData, timestamp = 0, player = null, supplies = []) {
         this.drawGround(ctx, width, height);
         this.drawSidewalksAndRoads(ctx, mapData.roads || []);
         this.drawRoadMarkings(ctx, mapData.roads || []);
         this.drawDeliveryZones(ctx, mapData.deliveryZones || [], timestamp);
         this.drawObstacles(ctx, mapData.obstacles || []);
+        for (const item of supplies) {
+            item.render(ctx, timestamp);
+        }
         if (player && typeof player.render === "function") {
             player.render(ctx);
         }
