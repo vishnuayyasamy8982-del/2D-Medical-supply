@@ -11,15 +11,19 @@ export class EnvironmentRenderer {
      * @param {number} height
      * @param {object} mapData
      * @param {number} [timestamp=0]
+     * @param {{ render: (ctx: CanvasRenderingContext2D) => void } | null} [player=null]
      */
-    render(ctx, width, height, mapData, timestamp = 0) {
+    render(ctx, width, height, mapData, timestamp = 0, player = null) {
         this.drawGround(ctx, width, height);
         this.drawSidewalksAndRoads(ctx, mapData.roads || []);
         this.drawRoadMarkings(ctx, mapData.roads || []);
+        this.drawDeliveryZones(ctx, mapData.deliveryZones || [], timestamp);
+        this.drawObstacles(ctx, mapData.obstacles || []);
+        if (player && typeof player.render === "function") {
+            player.render(ctx);
+        }
         this.drawBuildings(ctx, mapData.buildings || []);
         this.drawTrees(ctx, mapData.trees || []);
-        this.drawObstacles(ctx, mapData.obstacles || []);
-        this.drawDeliveryZones(ctx, mapData.deliveryZones || [], timestamp);
     }
 
     /**

@@ -1,4 +1,5 @@
 import { EnvironmentRenderer } from "./environment.js";
+import { Player } from "./player.js";
 
 /**
  * Core canvas and loop foundation for G0994 - MEDICAL SUPPLY.
@@ -13,9 +14,11 @@ export class GameEngine {
         this.ctx = canvas.getContext("2d");
         this.levels = config.levels || [];
         this.environment = new EnvironmentRenderer();
+        this.player = new Player({ x: 110, y: 254, direction: "right" });
         this.activeLevel = null;
         this.isInitialized = false;
         this.animationFrameId = null;
+        this.lastTimestamp = 0;
         this.bgOffset = 0;
     }
 
@@ -35,17 +38,23 @@ export class GameEngine {
         }
 
         const renderFrame = (timestamp) => {
+            const now = timestamp || 0;
+            const deltaSeconds = this.lastTimestamp ? Math.min((now - this.lastTimestamp) / 1000, 0.1) : 0;
+            this.lastTimestamp = now;
+
             this.bgOffset = (this.bgOffset + 0.35) % 48;
             if (this.activeLevel && this.activeLevel.map) {
+                this.player.update(deltaSeconds);
                 this.environment.render(
                     this.ctx,
                     this.canvas.width,
                     this.canvas.height,
                     this.activeLevel.map,
-                    timestamp || 0
+                    now,
+                    this.player
                 );
             } else {
-                this.renderAnimatedBackground(timestamp || 0);
+                this.renderAnimatedBackground(now);
             }
             this.animationFrameId = window.requestAnimationFrame(renderFrame);
         };
@@ -63,6 +72,9 @@ export class GameEngine {
             return;
         }
         this.activeLevel = level;
+        this.player.setPosition(110, 254);
+        this.player.setAnimationState("idle");
+        this.player.setDirection("right");
     }
 
     /**
