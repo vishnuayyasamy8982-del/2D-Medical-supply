@@ -9,6 +9,7 @@ export class UIController {
      */
     constructor(options = {}) {
         this.levels = options.levels || [];
+        this.audio = options.audio || null;
         this.progression = new ProgressionSystem();
         this.onSelectLevel = options.onSelectLevel || null;
         this.onReturnToMenu = options.onReturnToMenu || null;
@@ -170,6 +171,15 @@ export class UIController {
         this.bindSettingToggle("settingSfx", "sfx", "Sound Effects");
         this.bindSettingToggle("settingMusic", "music", "Background Music");
         this.bindSettingToggle("settingEffects", "effects", "Emergency Visual Effects");
+
+        const volumeInput = document.getElementById("settingVolume");
+        volumeInput?.addEventListener("input", () => {
+            const val = Number(volumeInput.value) / 100;
+            this.audio?.setVolume(val);
+            if (this.settingsFeedback) {
+                this.settingsFeedback.textContent = `Master Volume: ${volumeInput.value}%`;
+            }
+        });
     }
 
     /**
@@ -186,6 +196,8 @@ export class UIController {
 
         input.addEventListener("change", () => {
             this.settings[key] = input.checked;
+            if (key === "sfx") this.audio?.setSfxEnabled(input.checked);
+            if (key === "music") this.audio?.setMusicEnabled(input.checked);
             if (this.settingsFeedback) {
                 this.settingsFeedback.textContent = `${label} ${input.checked ? "enabled" : "disabled"}.`;
             }

@@ -25,6 +25,7 @@ export class GameEngine {
         this.deliverySystem = new DeliverySystem();
         this.roadblockSystem = new RoadblockSystem();
         this.movingObstacleSystem = new MovingObstacleSystem();
+        this.audio = config.audio || null;
         this.onSupplyCollected = config.onSupplyCollected || null;
         this.onMissionCompleted = config.onMissionCompleted || null;
         this.onMissionFailed = config.onMissionFailed || null;
@@ -141,6 +142,7 @@ export class GameEngine {
                         this.missionFailed = true;
                         this.clearInputState();
                         this.emitHudUpdate();
+                        this.audio?.playFail();
                         if (typeof this.onMissionFailed === "function") {
                             this.onMissionFailed();
                         }
@@ -158,7 +160,9 @@ export class GameEngine {
                     { width: this.canvas.width, height: this.canvas.height },
                     combinedColliders
                 );
-                this.roadblockSystem.update(deltaSeconds, this.player);
+                if (this.roadblockSystem.update(deltaSeconds, this.player)) {
+                    this.audio?.playWarning();
+                }
                 for (const item of this.activeSupplies) {
                     item.update(this.player);
                 }
@@ -255,10 +259,15 @@ export class GameEngine {
             const result = this.deliverySystem.deliver(this.collectionSystem);
             if (result) {
                 this.emitHudUpdate();
-                if (result.completed && typeof this.onMissionCompleted === "function") {
-                    this.onMissionCompleted(
-                        this.deliverySystem.getProgress(this.collectionSystem.totalCollected)
-                    );
+                if (result.completed) {
+                    this.audio?.playComplete();
+                    if (typeof this.onMissionCompleted === "function") {
+                        this.onMissionCompleted(
+                            this.deliverySystem.getProgress(this.collectionSystem.totalCollected)
+                        );
+                    }
+                } else {
+                    this.audio?.playDeliver();
                 }
                 return;
             }
@@ -266,6 +275,7 @@ export class GameEngine {
 
         const collected = this.collectionSystem.collectNearest(this.activeSupplies, this.player);
         if (collected) {
+            this.audio?.playCollect();
             this.emitHudUpdate();
         }
     }

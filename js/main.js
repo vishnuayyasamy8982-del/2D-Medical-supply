@@ -1,6 +1,7 @@
 import { GameEngine } from "./gameEngine.js";
 import { UIController } from "./ui.js";
 import { LEVELS } from "./levels.js";
+import { AudioSystem } from "./audioSystem.js";
 
 /**
  * Bootstraps the G0994 - MEDICAL SUPPLY application.
@@ -11,9 +12,12 @@ export function initApp() {
         return;
     }
 
+    const audio = new AudioSystem();
     const ui = new UIController({
         levels: LEVELS,
+        audio,
         onSelectLevel: (level) => {
+            audio.startMusic();
             engine.loadLevelEnvironment(level.id);
         },
         onReturnToMenu: () => {
@@ -22,6 +26,7 @@ export function initApp() {
     });
     const engine = new GameEngine(canvas, {
         levels: LEVELS,
+        audio,
         onSupplyCollected: (summary) => {
             ui.updateHud(summary);
         },
