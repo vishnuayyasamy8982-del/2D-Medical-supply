@@ -19,25 +19,55 @@
                 <canvas id="gameCanvas" width="960" height="540" aria-label="G0994 - Medical Supply Game Canvas"></canvas>
 
                 <!-- In-Game HUD -->
-                <aside id="gameHud" class="game-hud is-hidden" aria-label="Medical Supplies HUD">
-                    <div class="hud-header">
-                        <span class="hud-title">MEDICAL SUPPLIES</span>
-                        <button id="btnHudMenu" class="hud-menu-btn" type="button">Menu</button>
+                <aside id="gameHud" class="game-hud is-hidden" aria-label="Emergency Response HUD">
+                    <div class="hud-top-bar">
+                        <div class="hud-mission-meta">
+                            <span id="hudLevel" class="hud-level-badge">Level 1</span>
+                            <span id="hudMissionName" class="hud-mission-name">Emergency Dispatch</span>
+                        </div>
+                        <div class="hud-top-right">
+                            <span id="hudTimer" class="hud-timer">00:00</span>
+                            <button id="btnHudRestart" class="hud-menu-btn" type="button">Restart</button>
+                            <button id="btnHudMenu" class="hud-menu-btn" type="button">Menu</button>
+                        </div>
                     </div>
-                    <ul class="hud-list">
-                        <li><span>First Aid Kit:</span> <strong id="hudFirstAid">0</strong></li>
-                        <li><span>Medicine Box:</span> <strong id="hudMedicine">0</strong></li>
-                        <li><span>Injection Box:</span> <strong id="hudInjection">0</strong></li>
-                        <li><span>Equipment Box:</span> <strong id="hudEquipment">0</strong></li>
-                    </ul>
-                    <div class="hud-total">
-                        <span>Total Collected:</span>
-                        <strong id="hudTotal">0</strong>
-                    </div>
-                    <div class="hud-delivery">
-                        <div><span>Delivered:</span> <strong id="hudDelivered">0</strong></div>
-                        <div><span>Remaining:</span> <strong id="hudRemaining">0</strong></div>
-                        <div><span>Progress:</span> <strong id="hudProgress">0%</strong></div>
+
+                    <div class="hud-panels">
+                        <div class="hud-panel">
+                            <div class="hud-section-title">PLAYER STATUS</div>
+                            <div class="hud-health-row">
+                                <span>Health</span>
+                                <strong id="hudHealthText">100%</strong>
+                            </div>
+                            <div class="hud-bar-track">
+                                <div id="hudHealthBar" class="hud-bar-fill hud-health-fill" style="width: 100%;"></div>
+                            </div>
+                            <div class="hud-status-line"><span>Status:</span> <strong id="hudStatus">ACTIVE</strong></div>
+                            <div class="hud-status-line"><span>Objective:</span> <strong id="hudObjective">Collect supplies</strong></div>
+                            <div class="hud-status-line"><span>Location:</span> <strong id="hudNearbyZone">—</strong></div>
+                        </div>
+
+                        <div class="hud-panel">
+                            <div class="hud-section-title">MEDICAL SUPPLIES</div>
+                            <ul class="hud-list">
+                                <li><span>First Aid Kit:</span> <strong id="hudFirstAid">0</strong></li>
+                                <li><span>Medicine Box:</span> <strong id="hudMedicine">0</strong></li>
+                                <li><span>Injection Box:</span> <strong id="hudInjection">0</strong></li>
+                                <li><span>Equipment Box:</span> <strong id="hudEquipment">0</strong></li>
+                            </ul>
+                            <div class="hud-total">
+                                <span>Collected: <strong id="hudTotal">0</strong></span>
+                                <span>Delivered: <strong id="hudDelivered">0</strong></span>
+                                <span>Remaining: <strong id="hudRemaining">0</strong></span>
+                            </div>
+                            <div class="hud-progress-row">
+                                <span>Delivery Progress</span>
+                                <strong id="hudProgress">0%</strong>
+                            </div>
+                            <div class="hud-bar-track">
+                                <div id="hudProgressBar" class="hud-bar-fill hud-progress-fill" style="width: 0%;"></div>
+                            </div>
+                        </div>
                     </div>
                 </aside>
 
@@ -131,6 +161,23 @@
                             </label>
                         </div>
                         <p id="settingsFeedback" class="panel-feedback" role="status" aria-live="polite"></p>
+                    </div>
+                </section>
+
+                <!-- Level Introduction Screen -->
+                <section id="levelIntroModal" class="menu-overlay is-hidden" aria-label="Mission Briefing">
+                    <div class="panel-card">
+                        <span id="introLevelBadge" class="panel-kicker">LEVEL 1 BRIEFING</span>
+                        <h2 id="introMissionTitle" class="panel-title">FIRST RESPONSE</h2>
+                        <p id="introMissionDesc" class="exit-text">An emergency hospital needs medical supplies. Collect supplies from the warehouse and deliver them to Main Hospital.</p>
+                        <ul class="instructions-list">
+                            <li><strong>Objectives:</strong> 2 First Aid Kits, 2 Medicine Boxes, 1 Injection Box.</li>
+                            <li><strong>Controls:</strong> Move with <strong>WASD / Arrow Keys</strong>, press <strong>E</strong> to collect &amp; deliver.</li>
+                        </ul>
+                        <div class="modal-actions" style="margin-top: 18px;">
+                            <button id="btnStartMission" class="menu-btn menu-btn-primary" type="button">START MISSION</button>
+                            <button id="btnCancelIntro" class="menu-btn" type="button">BACK</button>
+                        </div>
                     </div>
                 </section>
 

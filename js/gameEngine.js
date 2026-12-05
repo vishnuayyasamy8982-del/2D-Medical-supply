@@ -4,6 +4,7 @@ import { createLevelSupplies } from "./medicalSupplies.js";
 import { CollectionSystem } from "./collectionSystem.js";
 import { buildMapColliders } from "./collisionSystem.js";
 import { DeliverySystem } from "./deliverySystem.js";
+import { RoadblockSystem } from "./roadblockSystem.js";
 
 /**
  * Core canvas and loop foundation for G0994 - MEDICAL SUPPLY.
@@ -21,6 +22,7 @@ export class GameEngine {
         this.player = new Player({ x: 110, y: 254, direction: "right" });
         this.collectionSystem = new CollectionSystem();
         this.deliverySystem = new DeliverySystem();
+        this.roadblockSystem = new RoadblockSystem();
         this.onSupplyCollected = config.onSupplyCollected || null;
         this.onMissionCompleted = config.onMissionCompleted || null;
         this.activeLevel = null;
@@ -128,21 +130,30 @@ export class GameEngine {
 
             this.bgOffset = (this.bgOffset + 0.35) % 48;
             if (this.activeLevel && this.activeLevel.map) {
+                const combinedColliders = [
+                    ...this.activeColliders,
+                    ...this.roadblockSystem.getColliders()
+                ];
                 this.player.update(
                     deltaSeconds,
                     this.getMovementVector(),
                     { width: this.canvas.width, height: this.canvas.height },
-                    this.activeColliders
+                    combinedColliders
                 );
+                this.roadblockSystem.update(deltaSeconds, this.player);
                 for (const item of this.activeSupplies) {
                     item.update(this.player);
                 }
                 this.collectionSystem.update(deltaSeconds);
+                const prevZone = this.deliverySystem.activeZone;
                 this.deliverySystem.update(
                     this.player,
                     this.activeLevel.map.deliveryZones || [],
                     deltaSeconds
                 );
+                if (prevZone !== this.deliverySystem.activeZone || Math.floor(now / 1000) !== Math.floor((now - deltaSeconds * 1000) / 1000)) {
+                    this.emitHudUpdate();
+                }
                 this.environment.render(
                     this.ctx,
                     this.canvas.width,
@@ -154,6 +165,8 @@ export class GameEngine {
                 );
                 this.collectionSystem.renderFeedback(this.ctx);
                 this.deliverySystem.renderFeedback(this.ctx);
+                this.roadblockSystem.render(this.ctx, now);
+                this.roadblockSystem.renderWarning(this.ctx, this.canvas.width);
             } else {
                 this.renderAnimatedBackground(now);
             }
@@ -177,7 +190,10 @@ export class GameEngine {
         this.activeColliders = buildMapColliders(level.map);
         this.collectionSystem.reset();
         this.deliverySystem.reset(this.activeSupplies.length);
-        this.player.setPosition(110, 254);
+        const maxRoadblocks = level.id === 1 ? 1 : 3;
+        this.roadblockSystem.reset(level.map?.roadblockSlots || [], 12, maxRoadblocks);
+        const start = level.playerStart || { x: 110, y: 254 };
+        this.player.setPosition(start.x, start.y);
         this.player.setAnimationState("idle");
         this.player.setDirection("right");
         this.emitHudUpdate();
@@ -190,7 +206,19 @@ export class GameEngine {
         if (typeof this.onSupplyCollected === "function") {
             const summary = this.collectionSystem.getSummary();
             const progress = this.deliverySystem.getProgress(summary.total);
-            this.onSupplyCollected({ ...summary, ...progress });
+            const elapsedSeconds = this.deliverySystem.missionCompleted
+                ? this.deliverySystem.completionTimeSeconds
+                : Math.max(0, (performance.now() - this.deliverySystem.startTime) / 1000);
+
+            this.onSupplyCollected({
+                ...summary,
+                ...progress,
+                levelName: this.activeLevel?.name || "Level 1",
+                missionName: this.activeLevel?.description || "Emergency Dispatch",
+                elapsedSeconds,
+                health: 100,
+                nearbyZone: this.deliverySystem.activeZone?.label || null
+            });
         }
     }
 

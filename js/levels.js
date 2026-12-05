@@ -8,8 +8,10 @@ export const LEVELS = Object.freeze([
     {
         id: 1,
         name: "Level 1",
-        description: "Basic medical supply collection and delivery.",
+        missionName: "FIRST RESPONSE",
+        description: "Collect 2 First Aid Kits, 2 Medicine Boxes, and 1 Injection Box, then deliver all 5 to Main Hospital.",
         unlocked: true,
+        playerStart: { x: 110, y: 254 },
         map: {
             roads: [
                 { x: 60, y: 235, w: 840, h: 70 },
@@ -34,15 +36,18 @@ export const LEVELS = Object.freeze([
             ],
             obstacles: [],
             deliveryZones: [
-                { x: 765, y: 205, w: 120, h: 36, label: "Main Hospital" },
-                { x: 200, y: 395, w: 145, h: 36, label: "Emergency Medical Center" },
-                { x: 645, y: 395, w: 145, h: 36, label: "Patient Rescue Station" }
+                { x: 765, y: 205, w: 120, h: 36, label: "Main Hospital" }
             ],
             supplies: [
-                { id: "l1_s1", type: SUPPLY_TYPES.FIRST_AID_KIT, x: 242, y: 256 },
-                { id: "l1_s2", type: SUPPLY_TYPES.MEDICINE_BOX, x: 420, y: 258 },
-                { id: "l1_s3", type: SUPPLY_TYPES.EMERGENCY_INJECTION_BOX, x: 692, y: 140 },
-                { id: "l1_s4", type: SUPPLY_TYPES.MEDICAL_EQUIPMENT_BOX, x: 560, y: 255 }
+                { id: "l1_s1", type: SUPPLY_TYPES.FIRST_AID_KIT, x: 135, y: 195 },
+                { id: "l1_s2", type: SUPPLY_TYPES.FIRST_AID_KIT, x: 242, y: 256 },
+                { id: "l1_s3", type: SUPPLY_TYPES.MEDICINE_BOX, x: 420, y: 258 },
+                { id: "l1_s4", type: SUPPLY_TYPES.MEDICINE_BOX, x: 560, y: 255 },
+                { id: "l1_s5", type: SUPPLY_TYPES.EMERGENCY_INJECTION_BOX, x: 692, y: 140 }
+            ],
+            roadblockSlots: [
+                { x: 225, y: 120, w: 60, h: 24 },
+                { x: 675, y: 320, w: 60, h: 24 }
             ]
         }
     },

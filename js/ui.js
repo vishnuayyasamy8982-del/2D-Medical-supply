@@ -39,10 +39,27 @@ export class UIController {
         this.hudDelivered = document.getElementById("hudDelivered");
         this.hudRemaining = document.getElementById("hudRemaining");
         this.hudProgress = document.getElementById("hudProgress");
+        this.hudProgressBar = document.getElementById("hudProgressBar");
+
+        this.hudLevel = document.getElementById("hudLevel");
+        this.hudMissionName = document.getElementById("hudMissionName");
+        this.hudTimer = document.getElementById("hudTimer");
+        this.hudHealthText = document.getElementById("hudHealthText");
+        this.hudHealthBar = document.getElementById("hudHealthBar");
+        this.hudStatus = document.getElementById("hudStatus");
+        this.hudObjective = document.getElementById("hudObjective");
+        this.hudNearbyZone = document.getElementById("hudNearbyZone");
 
         this.missionCompleteModal = document.getElementById("missionCompleteModal");
+        this.completeTitle = this.missionCompleteModal?.querySelector(".panel-title");
         this.completeDelivered = document.getElementById("completeDelivered");
         this.completeTime = document.getElementById("completeTime");
+
+        this.levelIntroModal = document.getElementById("levelIntroModal");
+        this.introLevelBadge = document.getElementById("introLevelBadge");
+        this.introMissionTitle = document.getElementById("introMissionTitle");
+        this.introMissionDesc = document.getElementById("introMissionDesc");
+        this.pendingLevel = null;
 
         this.bindEvents();
         this.renderLevelCards();
@@ -85,6 +102,27 @@ export class UIController {
 
         document.getElementById("btnHudMenu")?.addEventListener("click", () => {
             this.showMainMenu();
+        });
+
+        document.getElementById("btnHudRestart")?.addEventListener("click", () => {
+            if (this.pendingLevel && typeof this.onSelectLevel === "function") {
+                this.onSelectLevel(this.pendingLevel);
+            }
+        });
+
+        document.getElementById("btnStartMission")?.addEventListener("click", () => {
+            if (!this.pendingLevel) {
+                return;
+            }
+            this.showOverlay(null);
+            this.setHudVisible(true);
+            if (typeof this.onSelectLevel === "function") {
+                this.onSelectLevel(this.pendingLevel);
+            }
+        });
+
+        document.getElementById("btnCancelIntro")?.addEventListener("click", () => {
+            this.showOverlay(this.levelSelectScreen);
         });
 
         document.getElementById("btnContinueMission")?.addEventListener("click", () => {
@@ -157,11 +195,11 @@ export class UIController {
                 if (!level.unlocked) {
                     return;
                 }
-                this.showOverlay(null);
-                this.setHudVisible(true);
-                if (typeof this.onSelectLevel === "function") {
-                    this.onSelectLevel(level);
-                }
+                this.pendingLevel = level;
+                if (this.introLevelBadge) this.introLevelBadge.textContent = `${level.name.toUpperCase()} BRIEFING`;
+                if (this.introMissionTitle) this.introMissionTitle.textContent = level.missionName || level.name;
+                if (this.introMissionDesc) this.introMissionDesc.textContent = level.description;
+                this.showOverlay(this.levelIntroModal);
             });
 
             this.levelGrid.appendChild(card);
@@ -176,6 +214,7 @@ export class UIController {
         const overlays = [
             this.mainMenu,
             this.levelSelectScreen,
+            this.levelIntroModal,
             this.howToPlayModal,
             this.settingsModal,
             this.missionCompleteModal,
@@ -225,6 +264,35 @@ export class UIController {
      * @param {{ firstAid: number, medicine: number, injection: number, equipment: number, total: number }} summary
      */
     updateHud(summary) {
+        if (this.hudLevel && summary.levelName) this.hudLevel.textContent = summary.levelName;
+        if (this.hudMissionName && summary.missionName) this.hudMissionName.textContent = summary.missionName;
+        if (this.hudTimer && summary.elapsedSeconds !== undefined) {
+            const totalSec = Math.floor(summary.elapsedSeconds);
+            const mins = String(Math.floor(totalSec / 60)).padStart(2, "0");
+            const secs = String(totalSec % 60).padStart(2, "0");
+            this.hudTimer.textContent = `${mins}:${secs}`;
+        }
+
+        const health = summary.health ?? 100;
+        if (this.hudHealthText) this.hudHealthText.textContent = `${health}%`;
+        if (this.hudHealthBar) this.hudHealthBar.style.width = `${health}%`;
+
+        if (this.hudStatus) {
+            this.hudStatus.textContent = summary.completed ? "COMPLETED" : "ACTIVE";
+        }
+        if (this.hudObjective) {
+            if (summary.completed) {
+                this.hudObjective.textContent = "Mission Complete";
+            } else if ((summary.total ?? 0) > (summary.delivered ?? 0)) {
+                this.hudObjective.textContent = "Deliver to medical zone";
+            } else {
+                this.hudObjective.textContent = "Collect supplies";
+            }
+        }
+        if (this.hudNearbyZone) {
+            this.hudNearbyZone.textContent = summary.nearbyZone || "—";
+        }
+
         if (this.hudFirstAid) this.hudFirstAid.textContent = String(summary.firstAid ?? 0);
         if (this.hudMedicine) this.hudMedicine.textContent = String(summary.medicine ?? 0);
         if (this.hudInjection) this.hudInjection.textContent = String(summary.injection ?? 0);
@@ -232,7 +300,13 @@ export class UIController {
         if (this.hudTotal) this.hudTotal.textContent = String(summary.total ?? 0);
         if (this.hudDelivered) this.hudDelivered.textContent = String(summary.delivered ?? 0);
         if (this.hudRemaining) this.hudRemaining.textContent = String(summary.remaining ?? 0);
-        if (this.hudProgress) this.hudProgress.textContent = `${summary.percent ?? 0}%`;
+
+        const percent = summary.percent ?? 0;
+        if (this.hudProgress) this.hudProgress.textContent = `${percent}%`;
+        if (this.hudProgressBar) {
+            this.hudProgressBar.style.width = `${percent}%`;
+            this.hudProgressBar.classList.toggle("is-complete", Boolean(summary.completed));
+        }
     }
 
     /**
@@ -240,11 +314,21 @@ export class UIController {
      * @param {{ delivered: number, completionTimeSeconds: number }} progress
      */
     showMissionCompleted(progress) {
+        if (this.completeTitle) {
+            this.completeTitle.textContent = `${(this.pendingLevel?.name || "LEVEL 1").toUpperCase()} COMPLETED`;
+        }
         if (this.completeDelivered) {
             this.completeDelivered.textContent = String(progress.delivered ?? 0);
         }
         if (this.completeTime) {
             this.completeTime.textContent = `${(progress.completionTimeSeconds ?? 0).toFixed(1)}s`;
+        }
+        if (this.pendingLevel?.id === 1) {
+            try {
+                window.localStorage.setItem("g0994_level1_completed", "true");
+            } catch {
+                // Ignore storage errors in restricted contexts
+            }
         }
         this.showOverlay(this.missionCompleteModal);
     }
